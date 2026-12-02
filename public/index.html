@@ -1128,13 +1128,15 @@ h1{letter-spacing:-.03em}
 & .lb-scale i{display:block;height:.5rem;border-radius:99px;background:linear-gradient(90deg,#2a2220,#7a2a12 35%,#ff6a3d 75%,#ffd08a);margin:.3rem 0}
 & .lb-scale div{display:flex;justify-content:space-between}
 /* CIO simulator */
-& .lb-ctl{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;font-family:var(--mono);font-size:.76rem;color:var(--muted);margin:.4rem 0 .6rem}
+& .lb-ctl{display:grid;grid-template-columns:9.5rem 1fr 4.6rem;gap:.8rem;align-items:center;font-family:var(--mono);font-size:.76rem;color:var(--muted);margin:.4rem 0 .6rem}
 & .lb-ctl output{color:var(--ink);font-size:.95rem;min-width:4.4rem;text-align:right}
 & input[type=range]{width:100%;accent-color:var(--accent)}
 & .lb-play{font:inherit;font-family:var(--mono);font-size:.72rem;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:.3rem .7rem;cursor:pointer}
 & .lb-user{transition:fill .6s}
 & .lb-link{stroke-width:1;opacity:.35;transition:stroke .6s}
 & .lb-border{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+& .lb-hband,& .lb-hedge{transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .4s}
+& .lb-user{transition:fill .6s,stroke .4s}
 & .lb-zoneA,& .lb-zoneB{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 & .lb-loadbar{transition:transform .7s cubic-bezier(.2,.7,.2,1),fill .5s}
 & .lb-wave{fill:none;stroke-width:1.4;opacity:0;transform-box:fill-box;transform-origin:center;animation:lbWave 3s ease-out infinite}
@@ -2859,16 +2861,17 @@ h1{letter-spacing:-.03em}
 </figure>
 
 <h2>How one offset moves the border</h2>
-<p>A user hands over to a neighbour when the neighbour's signal plus the cell individual offset (CIO) beats the serving cell's signal plus a hysteresis margin. Raise the CIO towards the neighbour, and users at the edge of the busy cell switch earlier. The border moves, the coverage stays. In the lecture setup the CIO moves in steps of 0.5 dB between −3.5 and +3.5 dB. Try it:</p>
+<p>A user hands over to a neighbour when the neighbour's signal plus the cell individual offset (CIO) beats the serving cell's signal plus a hysteresis margin. Raise the CIO towards the neighbour, and users at the edge of the busy cell switch earlier. The border moves, the coverage stays. In the lecture setup the CIO moves in steps of 0.5 dB between −3.5 and +3.5 dB. The hysteresis keeps users from bouncing back and forth when they sit right at the border. Try both:</p>
 
 <figure class="lb-reveal" id="lbSim">
   <p class="fig-no">Fig. 4 · Interactive</p>
-  <p class="fig-title">Drag the offset and watch users change cells</p>
+  <p class="fig-title">Drag the offset and the hysteresis and watch users change cells</p>
   <div class="lb-ctl"><label for="lbCio">CIO towards cell B</label><input type="range" id="lbCio" min="-3.5" max="3.5" step="0.5" value="0"><output id="lbCioO" for="lbCio">0.0 dB</output></div>
-  <svg id="lbSimSvg" viewBox="0 0 800 330" role="img" aria-label="Two cells side by side with twenty users. Moving the offset shifts the border and changes which cell serves the users near it. Bars below show the load of each cell against its capacity."></svg>
+  <div class="lb-ctl"><label for="lbHys">Hysteresis</label><input type="range" id="lbHys" min="0" max="2" step="0.5" value="1"><output id="lbHysO" for="lbHys">±1.0 dB</output></div>
+  <svg id="lbSimSvg" viewBox="0 0 800 330" role="img" aria-label="Two cells side by side with twenty users. Moving the offset shifts the border and changes which cell serves the users near it. A hysteresis band around the border keeps users in their current cell until the border has moved past them by the margin. Bars below show the load of each cell against its capacity."></svg>
   <p class="lb-verdict" id="lbVerdict" aria-live="polite"></p>
   <p style="margin:.4rem 0 0"><button type="button" class="lb-play" id="lbPlay" aria-pressed="true">Pause autoplay</button></p>
-  <figcaption>Schematic with made-up numbers: 20 users, capacity of 10 per cell. Every user above capacity counts as unsatisfied. At +2 dB both cells are at 1.0. Push further and cell B overloads instead: the problem moves, it does not disappear.</figcaption>
+  <figcaption>Schematic with made-up numbers: 20 users, capacity of 10 per cell. Every user above capacity counts as unsatisfied. Shaded band: the hysteresis margin. A user only hands over once the border has moved past them by the margin, so users inside the band stay where they are (white ring). That stops ping-pong handovers at the cell edge, but balancing reacts later: without hysteresis +2 dB balances both cells, with ±1 dB it takes +3 dB. Push further and cell B overloads instead: the problem moves, it does not disappear.</figcaption>
 </figure>
 
 <p>To judge whether this works across a whole network, the literature uses a handful of KPIs. They became the panels of the dashboard.</p>
@@ -4075,7 +4078,7 @@ function ramp(t){t=Math.max(0,Math.min(1,t));for(var i=1;i<STOPS.length;i++){if(
 
 /* Fig 4: CIO simulator (schematic) */
 (function(){
-  var svg=document.getElementById('lbSimSvg'),rng=document.getElementById('lbCio'),out=document.getElementById('lbCioO'),verd=document.getElementById('lbVerdict'),play=document.getElementById('lbPlay');
+  var svg=document.getElementById('lbSimSvg'),rng=document.getElementById('lbCio'),out=document.getElementById('lbCioO'),verd=document.getElementById('lbVerdict'),play=document.getElementById('lbPlay'),hrng=document.getElementById('lbHys'),hout=document.getElementById('lbHysO'),cur=0;
   var CAP=10,AX=200,BX=600,TY=150;
   var XS=[60,95,120,150,175,205,230,255,288,312,325,332,352,372,445,500,545,595,650,715];
   var s=7;function rnd(){s=(s*9301+49297)%233280;return s/233280}
@@ -4089,10 +4092,14 @@ function ramp(t){t=Math.max(0,Math.min(1,t));for(var i=1;i<STOPS.length;i++){if(
     el('path',{d:'M'+t[0]+' '+(TY-60)+' l-9 46 h18 z',fill:'none',stroke:'#f3eee8','stroke-width':2},svg);
     el('circle',{cx:t[0],cy:TY-62,r:4,fill:t[1]},svg);
     var lb=el('text',{x:t[0],y:22,'text-anchor':'middle','font-family':'var(--mono)','font-size':12,fill:t[1]},svg);lb.textContent=t[2]});
-  var bd=el('g',{'class':'lb-border'},svg);el('line',{x1:400,y1:30,x2:400,y2:255,stroke:'#f3eee8','stroke-width':1.5,'stroke-dasharray':'5 4'},bd);
+  var bd=el('g',{'class':'lb-border'},svg);
+  var hb=el('rect',{x:320,y:30,width:160,height:225,fill:'#f3eee8','fill-opacity':.07,'class':'lb-hband',style:'transform-origin:400px 0'},bd);
+  var hl=el('line',{x1:400,y1:30,x2:400,y2:255,stroke:'#f3eee8','stroke-opacity':.45,'stroke-width':1,'stroke-dasharray':'2 4','class':'lb-hedge'},bd),hr=el('line',{x1:400,y1:30,x2:400,y2:255,stroke:'#f3eee8','stroke-opacity':.45,'stroke-width':1,'stroke-dasharray':'2 4','class':'lb-hedge'},bd);
+  var ht=el('text',{x:400,y:248,'text-anchor':'middle','font-family':'var(--mono)','font-size':10,fill:'#a8a29c'},bd);
+  el('line',{x1:400,y1:30,x2:400,y2:255,stroke:'#f3eee8','stroke-width':1.5,'stroke-dasharray':'5 4'},bd);
   var bt=el('text',{x:400,y:46,'text-anchor':'middle','font-family':'var(--mono)','font-size':11,fill:'#f3eee8'},bd);bt.textContent='handover border';
   var gl=el('g',{},svg),gu=el('g',{},svg);
-  users.forEach(function(u){u.l=el('line',{x1:u.x,y1:u.y,x2:AX,y2:TY-62,'class':'lb-link'},gl);u.c=el('circle',{cx:u.x,cy:u.y,r:6.5,'class':'lb-user',stroke:'#0d0b0a','stroke-width':1.5},gu)});
+  users.forEach(function(u){u.a=u.x<400;u.l=el('line',{x1:u.x,y1:u.y,x2:AX,y2:TY-62,'class':'lb-link'},gl);u.c=el('circle',{cx:u.x,cy:u.y,r:6.5,'class':'lb-user',stroke:'#0d0b0a','stroke-width':1.5},gu)});
   function bar(y,label){var t=el('text',{x:20,y:y+12,'font-family':'var(--mono)','font-size':13,fill:'#a8a29c'},svg);t.textContent=label;
     el('rect',{x:110,y:y,width:600,height:14,rx:7,fill:'rgba(255,255,255,.06)'},svg);var f=el('rect',{x:110,y:y,width:600,height:14,rx:7,'class':'lb-loadbar',style:'transform-origin:110px 0;transform:scaleX(0)'},svg);
     var v=el('text',{x:790,y:y+12,'text-anchor':'end','font-family':'var(--mono)','font-size':13,fill:'#f3eee8'},svg);return [f,v]}
@@ -4100,18 +4107,22 @@ function ramp(t){t=Math.max(0,Math.min(1,t));for(var i=1;i<STOPS.length;i++){if(
   el('line',{x1:410,y1:276,x2:410,y2:328,stroke:'#f3eee8','stroke-width':1,'stroke-dasharray':'3 3'},svg);
   var cl=el('text',{x:410,y:274,'text-anchor':'middle','font-family':'var(--mono)','font-size':9,fill:'#a8a29c'},svg);cl.textContent='capacity 1.0';
   function tween(u,to){var fr=u.tx==null?to:u.tx;u.tx=to;if(REDUCE||fr===to){u.l.setAttribute('x2',to);return}var t0=null;(function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/650),e=1-Math.pow(1-p,3);u.l.setAttribute('x2',fr+(to-fr)*e);if(p<1&&u.tx===to)requestAnimationFrame(f)})(performance.now())}
-  function set(cio){var bx=400-40*cio,nA=0,nB=0;
+  function set(cio){cur=cio;var bx=400-40*cio,hys=+hrng.value,hp=40*hys,nA=0,nB=0,held=0;
     bd.style.transform='translateX('+(bx-400)+'px)';zA.style.transform='scaleX('+((bx-20)/380)+')';zB.style.transform='scaleX('+((780-bx)/380)+')';
-    users.forEach(function(u){var a=u.x<bx;if(a)nA++;else nB++;u.c.style.fill=a?'#ff6a3d':'#7fb0ff';u.l.style.stroke=a?'#ff6a3d':'#7fb0ff';tween(u,a?AX:BX)});
+    hb.style.transform='scaleX('+(hys/2)+')';hl.style.transform='translateX('+(-hp)+'px)';hr.style.transform='translateX('+hp+'px)';hl.style.opacity=hr.style.opacity=hys?1:0;
+    ht.textContent=hys?'hysteresis ±'+hys.toFixed(1)+' dB':'';hout.value=hout.textContent='±'+hys.toFixed(1)+' dB';
+    users.forEach(function(u){if(u.a&&u.x>bx+hp)u.a=false;else if(!u.a&&u.x<bx-hp)u.a=true;var a=u.a,h=a!==(u.x<bx);if(h)held++;if(a)nA++;else nB++;
+      u.c.style.fill=a?'#ff6a3d':'#7fb0ff';u.c.style.stroke=h?'#f3eee8':'#0d0b0a';u.c.style.strokeWidth=h?2.5:1.5;u.l.style.stroke=a?'#ff6a3d':'#7fb0ff';tween(u,a?AX:BX)});
     [[bA,nA],[bB,nB]].forEach(function(p){var ld=p[1]/CAP;p[0][0].style.transform='scaleX('+Math.min(1,ld/2)+')';p[0][0].style.fill=ld>1?'#ff6a3d':'#7fd8a6';p[0][1].textContent=ld.toFixed(1)});
     out.value=out.textContent=(cio>0?'+':'')+cio.toFixed(1)+' dB';
     var uu=Math.max(0,nA-CAP)+Math.max(0,nB-CAP);
-    verd.innerHTML='A serves '+nA+', B serves '+nB+' · <b>'+uu+' unsatisfied</b>'+(uu===0?' · balanced':nB>CAP?' · now B is overloaded':'')}
+    verd.innerHTML='A serves '+nA+', B serves '+nB+' · <b>'+uu+' unsatisfied</b>'+(uu===0?' · balanced':nB>CAP?' · now B is overloaded':'')+(held?' · '+held+' held by hysteresis':'')}
   var seq=[0,0.5,1,1.5,2,2,2.5,3,3.5,3,2,1,0,-1,-2,-1],ix=0,timer=null,auto=!REDUCE;
   function start(){if(timer||!auto)return;timer=setInterval(function(){ix=(ix+1)%seq.length;rng.value=seq[ix];set(seq[ix])},1500)}
   function stop(){clearInterval(timer);timer=null}
   function setAuto(a){auto=a;play.setAttribute('aria-pressed',a);play.textContent=a?'Pause autoplay':'Play autoplay';a?start():stop()}
   rng.addEventListener('input',function(){setAuto(false);set(+rng.value)});
+  hrng.addEventListener('input',function(){setAuto(false);set(cur)});
   play.addEventListener('click',function(){setAuto(!auto)});
   if(REDUCE)setAuto(false);
   set(0);
