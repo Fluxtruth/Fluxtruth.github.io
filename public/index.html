@@ -1246,6 +1246,86 @@ h1{letter-spacing:-.03em}
 :is(#aerial-base-station,.ab-scope) .ab-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){:is(#aerial-base-station,.ab-scope) .ab-rotor,:is(#aerial-base-station,.ab-scope) .ab-bob,:is(#aerial-base-station,.ab-scope) .ab-ring,:is(#aerial-base-station,.ab-scope) .ab-dash,:is(#aerial-base-station,.ab-scope) .ab-pulse,:is(#aerial-base-station,.ab-scope) .ab-tilt,:is(#aerial-base-station,.ab-scope) .ab-led,:is(#aerial-base-station,.ab-scope) .ab-tw,:is(#aerial-base-station,.ab-scope) .ab-cloud,:is(#aerial-base-station,.ab-scope) .ab-shd,:is(#aerial-base-station,.ab-scope) .ab-beacon,:is(#aerial-base-station,.ab-scope) .ab-pg2,:is(#aerial-base-station,.ab-scope) .ab-bar{animation:none!important}
 :is(#aerial-base-station,.ab-scope) .ab-steps .ab-step{opacity:1;transform:none;transition:none}}
+/* Case study: wafer fab simulation */
+#simulation{
+  --bg:#0d0b0a; --glass:rgba(255,255,255,.045); --line:rgba(255,255,255,.1);
+  --ink:#f3eee8; --muted:#a8a29c; --accent:#ff6a3d; --accent-soft:#3a1f15; --blue:#7fb0ff; --blue-soft:#1b2a44;
+  --good:#7ddc9a; --red:#ff4d4d;
+  color-scheme:dark;color:var(--ink);font:17px/1.65 var(--body);
+}
+#simulation *{box-sizing:border-box}
+#simulation a{color:var(--accent)}
+#simulation .sm-wrap{max-width:44rem;margin:0 auto;padding:0 1.15rem}
+#simulation header.sm-top{padding:56px 0 8px}
+#simulation .sm-kicker{font:600 12.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+#simulation .sm-kicker i{font-style:normal;color:var(--muted)}
+#simulation h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:16px 0 14px;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+#simulation .sm-lede{font-size:19px;color:#d8d1c9;margin:0 0 6px}
+#simulation .sm-meta{font:13px var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0}
+#simulation h2{font-size:26px;line-height:1.2;margin:64px 0 12px;letter-spacing:-.01em;text-wrap:balance}
+#simulation h2 .sm-n{font:600 13px var(--mono);color:var(--accent);display:block;margin-bottom:8px;letter-spacing:.08em}
+#simulation h3{font-size:18px;margin:28px 0 6px}
+#simulation p{margin:0 0 16px}
+#simulation .sm-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:30px 0 8px}
+#simulation .sm-fact{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;backdrop-filter:blur(10px)}
+#simulation .sm-fact b{display:block;font:600 11.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+#simulation .sm-fact span{font-size:15px;line-height:1.4;display:block}
+@media(max-width:760px){#simulation .sm-facts{grid-template-columns:1fr 1fr}}
+#simulation figure{margin:26px 0}
+#simulation .sm-fig{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:14px;position:relative;overflow:hidden}
+#simulation .sm-fig svg{display:block;width:100%;height:auto}
+#simulation .sm-fig svg text{font-family:var(--body)}
+#simulation .sm-fig svg .sm-t-mono{font-family:var(--mono)}
+#simulation figcaption{font-size:14px;color:var(--muted);margin-top:10px;line-height:1.5}
+#simulation .sm-tag{display:inline-block;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(255,106,61,.4);border-radius:99px;padding:3px 9px;margin-right:8px;vertical-align:1px}
+#simulation .sm-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 2px 12px}
+#simulation .sm-ctrl .sm-lab{font:12px var(--mono);color:var(--muted);margin-right:2px}
+#simulation button{font:600 13px var(--mono);color:var(--ink);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;transition:.15s}
+#simulation button:hover{background:rgba(255,255,255,.12)}
+#simulation button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:#ffd9cc}
+#simulation button:focus-visible,#simulation input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#simulation input[type=range]{width:100%;accent-color:var(--accent);margin:8px 0 2px}
+#simulation .sm-status{font:13px/1.55 var(--mono);color:#d8d1c9;margin:10px 2px 0;min-height:3.1em}
+#simulation .sm-status b{color:var(--accent);font-weight:600}
+#simulation .sm-note{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 14px 14px 0;padding:14px 18px;margin:24px 0;font-size:15.5px}
+#simulation .sm-note b{color:#ffd9cc}
+#simulation ul.sm-clean{padding-left:20px;margin:0 0 16px}
+#simulation ul.sm-clean li{margin-bottom:8px}
+#simulation footer{margin:70px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+
+/* hero line */
+#simulation .sm-st rect{fill:#1b1715;stroke:rgba(255,255,255,.16)}
+#simulation .sm-st.sm-hot rect{stroke:rgba(255,106,61,.65);fill:#2a1812}
+#simulation .sm-pulse{animation:sm-pulse 2.4s ease-in-out infinite}
+@keyframes sm-pulse{50%{opacity:.35}}
+#simulation .sm-dash{stroke-dasharray:5 6;animation:sm-dash 1.6s linear infinite}
+@keyframes sm-dash{to{stroke-dashoffset:-22}}
+
+/* stations */
+#simulation .sm-stations{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#simulation .sm-stations li{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035);padding:11px 12px;font-size:13.5px;line-height:1.4;opacity:.35;transform:translateY(6px);transition:opacity .5s,transform .5s,border-color .5s}
+#simulation .sm-stations li.in{opacity:1;transform:none}
+#simulation .sm-stations li b{display:block;font-size:15px;margin-bottom:2px}
+#simulation .sm-stations li small{display:block;font:12px var(--mono);color:var(--accent);margin-bottom:5px}
+#simulation .sm-stations li.sm-shared{border-color:rgba(255,106,61,.5)}
+@media(max-width:760px){#simulation .sm-stations{grid-template-columns:1fr 1fr}}
+
+/* heatmap */
+#simulation .sm-heat{display:grid;grid-template-columns:5.6rem repeat(4,1fr);gap:5px;font:12.5px var(--mono)}
+#simulation .sm-heat .sm-h{color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;padding:2px}
+#simulation .sm-heat .sm-h.sm-row{justify-content:flex-start}
+#simulation .sm-heat .sm-c{border-radius:9px;padding:13px 4px;text-align:center;color:#fff;font-weight:600;transition:background .6s,color .6s}
+#simulation .sm-axis{font:12px var(--mono);color:var(--muted);margin:8px 0 0;text-align:center}
+#simulation .sm-scale{height:8px;border-radius:99px;margin:12px 0 4px;background:linear-gradient(90deg,#1b2a44,#7fb0ff,#ffd2b8,#ff6a3d)}
+#simulation .sm-scalelab{display:flex;justify-content:space-between;font:11.5px var(--mono);color:var(--muted)}
+
+/* coefficient rows */
+#simulation .sm-coef{display:grid;grid-template-columns:11rem 1fr 4.6rem;gap:6px 12px;align-items:center;font:13px var(--mono);margin-top:6px}
+#simulation .sm-coef .sm-p{color:var(--muted);text-align:right}
+#simulation .sm-coef svg{height:26px}
+@media(max-width:560px){#simulation .sm-coef{grid-template-columns:1fr 4.2rem}#simulation .sm-coef svg{grid-column:1/-1;order:3}}
+
+@media (prefers-reduced-motion:reduce){#simulation .sm-pulse,#simulation .sm-dash{animation:none}#simulation .sm-stations li{opacity:1;transform:none;transition:none}#simulation .sm-heat .sm-c{transition:none}}
 </style>
 </head>
 <body>
@@ -1432,8 +1512,15 @@ h1{letter-spacing:-.03em}
   <span class="proj-teaser"><b>Approach</b> The drone lands in a handful of cells, measures the signal of every client and picks the best cell. The mount and the lab radio setup are built, the positioning is a concept without flight results.</span></span>
   <span class="proj-min">8 min</span>
 </a></li>
-<li><a class="proj" href="#callout">
+<li><a class="proj" href="#simulation">
   <span class="proj-no">07</span>
+  <span class="proj-main"><span class="proj-kind">Course project · TU Ilmenau · 2021</span>
+  <span class="proj-title">I simulated a wafer fab to test whether a new machine pays off, and the data said no</span>
+  <span class="proj-teaser"><b>Outcome</b> A discrete-event model of a wafer fab, a warm-up analysis, 64 settings in a full factorial design and a t-test. The new machine adds 0.06 orders in 120 hours, which cannot be told from noise: keep the old one.</span></span>
+  <span class="proj-min">6 min</span>
+</a></li>
+<li><a class="proj" href="#callout">
+  <span class="proj-no">08</span>
   <span class="proj-main"><span class="proj-kind">Own product · AI-first, MCP-first</span>
   <span class="proj-title">I'm building Callout, an MCP connector that lets Claude call you when you drop a habit</span>
   <span class="proj-teaser"><b>Outcome</b> Concept stage. Five hypotheses, an eval set, guardrails and a test design are planned. Nothing is measured yet.</span></span>
@@ -2909,13 +2996,175 @@ h1{letter-spacing:-.03em}
   </ol>
   <footer>Master's project at the ICS lab, TU Ilmenau. Animations are illustrations built for this page.</footer>
 </div>
+<nav class="site-next" aria-label="Read next"><span>Next case study</span><a href="#simulation">I simulated a wafer fab to test whether a new machine pays off, and the data said no →</a></nav>
+</article>
+<article class="view" id="simulation" data-title="I simulated a wafer fab to test whether a new machine pays off, and the data said no">
+<div class="site-crumb"><a href="#cases">← All case studies</a></div>
+
+<div class="sm-wrap">
+  <header class="sm-top">
+    <p class="sm-kicker">Case study <i>·</i> Discrete-event simulation <i>·</i> Manufacturing</p>
+    <h1>I simulated a wafer fab to test whether a new machine pays off, and the data said no</h1>
+    <p class="sm-lede">A plant manager wants to know if a new machine lifts output. I built the factory as a discrete-event model, worked out when its numbers can be trusted, ran a full factorial experiment and answered with a significance test: the gain is too small to tell from noise, so the money stays in the bank.</p>
+    <p class="sm-meta"><span>Philipp Tschakert</span><span>TU Ilmenau · 2021</span><span>6 min read</span></p>
+  </header>
+
+  <figure>
+    <div class="sm-fig">
+      <svg viewBox="0 0 800 290" role="img" aria-labelledby="sm-heroT sm-heroD">
+        <title id="sm-heroT">The simulated wafer fab</title>
+        <desc id="sm-heroD">Wafers flow from left to right through seven stations: order, cutting, lapping, chemical bath, polishing, testing and packing. Lapping and polishing share one machine. One worker does every setup and the packing. Failed wafers loop back and trigger a new order.</desc>
+        <defs><linearGradient id="sm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16110f"/><stop offset="1" stop-color="#0f0c0b"/></linearGradient></defs>
+        <rect width="800" height="290" rx="12" fill="url(#sm-sky)"/>
+        <text x="22" y="30" fill="#a8a29c" font-size="12" class="sm-t-mono">replication <tspan id="sm-run" fill="#ff6a3d">1</tspan> / 100</text>
+        <text x="778" y="30" fill="#a8a29c" font-size="12" text-anchor="end" class="sm-t-mono">model time <tspan id="sm-clock" fill="#f3eee8">0</tspan> h</text>
+        <!-- worker arc -->
+        <path d="M290,94 Q517,26 745,94" fill="none" stroke="#7fb0ff" stroke-width="1.6" class="sm-dash" opacity=".75"/>
+        <text x="517" y="52" text-anchor="middle" fill="#7fb0ff" font-size="12.5">one worker: every setup and all packing</text>
+        <!-- shared machine arc -->
+        <path d="M290,160 Q405,214 520,160" fill="none" stroke="#ff6a3d" stroke-width="1.6" class="sm-dash"/>
+        <text x="405" y="206" text-anchor="middle" fill="#ff6a3d" font-size="12.5">one machine, shared</text>
+        <!-- scrap loop -->
+        <path id="sm-loop" d="M635,156 V246 H60 V156" fill="none" stroke="rgba(255,77,77,.55)" stroke-width="1.6" class="sm-dash"/>
+        <text x="347" y="270" text-anchor="middle" fill="#a8a29c" font-size="12.5">1% fail the test · every 50 failed wafers trigger a new order</text>
+        <line x1="20" y1="128" x2="790" y2="128" stroke="rgba(255,255,255,.14)" stroke-width="2"/>
+        <g class="sm-tok">
+          <circle r="4" fill="#ff6a3d"><animateMotion dur="9s" repeatCount="indefinite" path="M20,128 H790"/></circle>
+          <circle r="4" fill="#ff6a3d"><animateMotion dur="9s" begin="-1.8s" repeatCount="indefinite" path="M20,128 H790"/></circle>
+          <circle r="4" fill="#ff6a3d"><animateMotion dur="9s" begin="-3.6s" repeatCount="indefinite" path="M20,128 H790"/></circle>
+          <circle r="4" fill="#ff6a3d"><animateMotion dur="9s" begin="-5.4s" repeatCount="indefinite" path="M20,128 H790"/></circle>
+          <circle r="4" fill="#ff6a3d"><animateMotion dur="9s" begin="-7.2s" repeatCount="indefinite" path="M20,128 H790"/></circle>
+          <circle r="4" fill="#ff4d4d"><animateMotion dur="7s" begin="-2s" repeatCount="indefinite" path="M635,156 V246 H60 V156"/></circle>
+        </g>
+        <g font-size="14" fill="#f3eee8" text-anchor="middle">
+          <g class="sm-st"><rect x="17" y="100" width="86" height="56" rx="11"/><text x="60" y="124" font-weight="600">Order</text><text x="60" y="143" font-size="11" fill="#a8a29c" class="sm-t-mono">1 Si block</text></g>
+          <g class="sm-st"><rect x="132" y="100" width="86" height="56" rx="11"/><text x="175" y="124" font-weight="600">Cutting</text><text x="175" y="143" font-size="11" fill="#a8a29c" class="sm-t-mono">120 min</text></g>
+          <g class="sm-st sm-hot"><rect x="247" y="100" width="86" height="56" rx="11"/><text x="290" y="124" font-weight="600">Lapping</text><text x="290" y="143" font-size="11" fill="#a8a29c" class="sm-t-mono">10 min+setup</text></g>
+          <g class="sm-st"><rect x="362" y="100" width="86" height="56" rx="11"/><text x="405" y="124" font-weight="600">Chem. bath</text><text x="405" y="143" font-size="11" fill="#a8a29c" class="sm-t-mono">20 min · ×20</text></g>
+          <g class="sm-st sm-hot"><rect x="477" y="100" width="86" height="56" rx="11"/><text x="520" y="124" font-weight="600">Polishing</text><text x="520" y="143" font-size="11" fill="#a8a29c" class="sm-t-mono">10 min+setup</text></g>
+          <g class="sm-st"><rect x="592" y="100" width="86" height="56" rx="11"/><text x="635" y="124" font-weight="600">Testing</text><text x="635" y="143" font-size="11" fill="#a8a29c" class="sm-t-mono">10 min</text></g>
+          <g class="sm-st"><rect x="702" y="100" width="86" height="56" rx="11"/><text x="745" y="124" font-weight="600">Packing</text><text x="745" y="143" font-size="11" fill="#a8a29c" class="sm-t-mono">≈60 min</text></g>
+        </g>
+        <circle cx="405" cy="160" r="3" fill="#ff6a3d" class="sm-pulse"/>
+      </svg>
+    </div>
+    <figcaption><span class="sm-tag">Illustration</span>The factory in one picture. Times come from the task; the run counter and the clock only show that the same model was run again and again with different random numbers.</figcaption>
+  </figure>
+
+  <div class="sm-facts">
+    <div class="sm-fact"><b>Question</b><span>Does machine M2 produce more than M1 in 120 hours?</span></div>
+    <div class="sm-fact"><b>Approach</b><span>Discrete-event model, warm-up analysis, full factorial design, t-test</span></div>
+    <div class="sm-fact"><b>Answer</b><span>No measurable gain (p = 0.55). Don't buy.</span></div>
+    <div class="sm-fact"><b>Stack</b><span>AnyLogic · Power BI · Stata</span></div>
+  </div>
+
+  <h2><span class="sm-n">01 · THE DECISION</span>A purchase question that a spreadsheet cannot answer</h2>
+  <p>The setting was a course project in simulation at TU Ilmenau: a fictional company makes silicon wafers, and its plant manager considers replacing a machine. The new one, M2, promises more output. The question sounds like arithmetic, but it is not. Wafers wait in queues, two process steps compete for the same machine, one worker does every setup and the packing, and every duration is random. Speed up one station and the queue just moves to the next one.</p>
+  <p>So the honest answer to “how much more will we produce?” is a distribution, not a number. A simulation gives you that distribution, as long as you treat each run as one sample and not as the truth.</p>
+
+  <h2><span class="sm-n">02 · THE MODEL</span>Seven stations, one shared machine, one worker</h2>
+  <p>I built the process in AnyLogic as a discrete-event model. Each order is one silicon block. It is cut into 50 wafers, which travel in carriers of five through lapping, a chemical bath, polishing and a final test, and are packed in lots of 50.</p>
+  <ul class="sm-stations" id="sm-stations">
+    <li><small>01 · cutting</small><b>One block at a time</b>120 minutes per block, then split into 50 wafers.</li>
+    <li class="sm-shared"><small>02 · lapping</small><b>Shared machine</b>10 minutes per carrier, plus a 9–11 minute setup whenever the machine switches over.</li>
+    <li><small>03 · chemical bath</small><b>Batch of 20</b>20 minutes, up to 20 carriers at once.</li>
+    <li class="sm-shared"><small>04 · polishing</small><b>Same machine</b>10 minutes plus setup. Hold gates decide which step gets the machine.</li>
+    <li><small>05 · testing</small><b>1% fail</b>10 minutes per carrier. Every 50 failed wafers trigger one extra order.</li>
+    <li><small>06 · packing</small><b>Lots of 50</b>55–65 minutes, done by the same worker who does the setups.</li>
+    <li><small>Assumptions</small><b>Kept simple</b>Unlimited buffers, transport at 10 m/s, transfer times included in the next step.</li>
+    <li><small>Shortcut</small><b>Faster warm-up</b>One artificial order at the start fills the line sooner.</li>
+  </ul>
+  <p style="margin-top:16px">The hard part of the model was not any single station. It was the coupling: lapping and polishing take turns on one machine, every switch costs a setup, and the setup needs the same worker that packing needs. That is where the queues come from.</p>
+
+  <h2><span class="sm-n">03 · WHEN TO START COUNTING</span>The first 875 hours are not the factory</h2>
+  <p>A simulated factory starts empty. For the first weeks of model time the output is too low, simply because nothing has reached the end of the line yet. If you measure from hour zero, you measure the start-up, not the factory. So the first question is: when does the system settle?</p>
+  <p>I answered it twice. First, 25 runs until the model held 50,000 agents (the limit of the free AnyLogic licence); the curves converged after about 600 hours. Then a stricter check: 100 runs, sampled every 25 hours up to 1,500 hours, looking at the mean and also at the worst and best run. The mean looked settled at 600 hours. The slowest run did not. I chose 875 hours.</p>
+
+  <figure>
+    <div class="sm-fig">
+      <svg id="sm-warm" viewBox="0 0 800 330" role="img" aria-label="Output rate over model time for 100 runs: mean, slowest and fastest run. The cut-off line can be moved with the slider."></svg>
+      <label for="sm-cut" class="sm-ctrl" style="margin:6px 2px 0"><span class="sm-lab">Start measuring at</span></label>
+      <input type="range" id="sm-cut" min="100" max="1500" step="25" value="875">
+      <div class="sm-status" id="sm-warmOut" aria-live="polite"></div>
+    </div>
+    <figcaption><span class="sm-tag">Interactive</span>Output rate (finished orders per hour) of 100 runs: mean, slowest and fastest. Redrawn from my original chart, values read off approximately. Move the slider to see how much the runs still disagree at each cut-off.</figcaption>
+  </figure>
+  <p>After the warm-up, the fab finishes about 0.11 orders per hour, or about 14 in 120 hours. Every measurement from here on starts at hour 875.</p>
+
+  <h2><span class="sm-n">04 · WHICH LEVER MATTERS</span>64 settings, 6,400 runs, no lever</h2>
+  <p>Before comparing machines, I wanted to know what moves output at all. Trying settings at random would take long and prove little, so I used a full factorial design: three process times at four levels each, every combination, 4 × 4 × 4 = 64 settings. Each setting ran 100 times, and the result is the mean output in 120 hours after warm-up.</p>
+
+  <figure>
+    <div class="sm-fig">
+      <div class="sm-ctrl" id="sm-chem" role="group" aria-label="Chemical treatment time"><span class="sm-lab">Chemical treatment</span></div>
+      <div class="sm-heat" id="sm-heat"></div>
+      <p class="sm-axis">Cutting time (min) →</p>
+      <div class="sm-scale" aria-hidden="true"></div>
+      <div class="sm-scalelab"><span id="sm-sLo"></span><span id="sm-sHi"></span></div>
+      <div class="sm-ctrl" id="sm-zoom" role="group" aria-label="Colour scale" style="margin-top:12px"><span class="sm-lab">Colour scale</span><button type="button" data-z="1" aria-pressed="true">Zoomed in</button><button type="button" data-z="0" aria-pressed="false">From zero</button></div>
+      <div class="sm-status" id="sm-heatOut" aria-live="polite"></div>
+    </div>
+    <figcaption><span class="sm-tag">Interactive</span>Mean output in 120 hours for all 64 settings (rows: lapping and polishing time in minutes). Each cell is the average of 100 runs. Zoomed in, the grid shows patterns. From zero, it shows the truth.</figcaption>
+  </figure>
+
+  <p>Zoomed in, the grid looks like it has a story: a hot corner here, a cold one there. A linear regression over all 64 settings says otherwise. The model explains 5% of the variation (R² = 0.05), the overall test has p = 0.35, and none of the three factors is significant. The best and the worst setting differ by less than half an order in 120 hours, while single runs of the same setting scatter with a standard deviation of 0.7.</p>
+
+  <figure>
+    <div class="sm-fig">
+      <div id="sm-coef"></div>
+    </div>
+    <figcaption><span class="sm-tag">Regression</span>Effect on output (orders in 120 hours) when a factor moves across its whole tested range, with the 95% confidence interval. All three intervals cross zero. Chemical treatment even points upwards, which makes no physical sense: a sign that this is noise.</figcaption>
+  </figure>
+  <p>That is a result, not a failure. Within these ranges, faster process steps would not have bought any output either. The constraint sits somewhere else, and a manager who tunes these three steps would spend money without seeing it in the numbers.</p>
+
+  <h2><span class="sm-n">05 · THE ANSWER</span>M2 is not measurably better</h2>
+  <p>For the actual decision I ran both machines 100 times each and measured output in the 120 hours after warm-up. M1 averaged 14.01 orders, M2 averaged 14.07. A two-sample t-test puts the difference at −0.06 with a 95% interval from −0.26 to +0.14, and a two-sided p-value of 0.55. M2 is not significantly better.</p>
+
+  <figure>
+    <div class="sm-fig">
+      <svg id="sm-tt" viewBox="0 0 800 250" role="img" aria-label="Sampling distributions of the mean output for M1 and M2, which overlap almost completely, with their 95% confidence intervals."></svg>
+    </div>
+    <figcaption><span class="sm-tag">t-test</span>Where the true mean output of each machine could plausibly lie, based on 100 runs each. The two curves overlap almost completely.</figcaption>
+  </figure>
+
+  <p>A non-significant result invites the obvious objection: maybe 100 runs were too few. So the follow-up question is how many runs it would take to see a difference of a given size. Try it:</p>
+
+  <figure>
+    <div class="sm-fig">
+      <label for="sm-delta" class="sm-ctrl" style="margin:2px 2px 0"><span class="sm-lab">Gain you want to detect (orders per 120 h)</span></label>
+      <input type="range" id="sm-delta" min="0.02" max="0.5" step="0.01" value="0.06">
+      <div class="sm-status" id="sm-powOut" aria-live="polite"></div>
+    </div>
+    <figcaption><span class="sm-tag">Interactive</span>Runs needed per machine for a two-sided test at 5% with 80% power, using the spread of a single run (standard deviation 0.7). Added for this page; the original project stopped at the t-test.</figcaption>
+  </figure>
+
+  <p>Proving that the observed 0.06 is real would take about 2,100 runs per machine. With the 100 I had, the test could only have caught a gain of about 0.28 orders in 120 hours, around 2%. That reframes the decision. Even if M2 really is 0.06 better, that is 0.4% more output. A machine that buys you less than half a percent has to be almost free to pay off. The recommendation to the plant manager: keep M1.</p>
+
+  <h2><span class="sm-n">06 · WHY IT STILL MATTERS</span>Simulation thinking is eval thinking</h2>
+  <p>I work on AI products now, and this project comes back to me more often than I expected. An LLM is a stochastic system too. One run of an eval is one replication. A prompt change that scores 2% better on a single run is the M2 of AI products: it looks like progress and may be noise. The habits are the same:</p>
+  <ul class="sm-clean">
+    <li><b>Decide what counts before you look.</b> Warm-up, measurement window and significance level were fixed before the comparison, not after.</li>
+    <li><b>Ask what difference would change the decision.</b> Statistical significance tells you whether a gain is real. Only the business case tells you whether it is big enough to matter.</li>
+    <li><b>Look at the spread, not just the mean.</b> The mean said 600 hours. The slowest run said 875.</li>
+    <li><b>A flat result is information.</b> “None of these levers matters” saved the manager from tuning the wrong steps.</li>
+  </ul>
+
+  <h3>What I would do differently</h3>
+  <ul class="sm-clean">
+    <li><b>Common random numbers.</b> Running M1 and M2 on the same random streams turns two noisy samples into paired differences and needs far fewer runs for the same certainty.</li>
+    <li><b>Find the bottleneck first.</b> Utilisation of the shared machine and the worker would have shown where output is decided, before choosing which factors to test.</li>
+    <li><b>Version everything.</b> An hour before the deadline my PC crashed and the final model file came back broken. Only an older backup proved that the model ran. Since then everything I build lives in version control.</li>
+  </ul>
+
+  <footer>Course project in simulation, TU Ilmenau, summer 2021. The company and its plant manager are fictional, from the task. All figures on this page are redrawn from my original results; the interactive parts were added for this page.</footer>
+</div>
 <nav class="site-next" aria-label="Read next"><span>Next case study</span><a href="#callout">I'm building Callout, an MCP connector that lets Claude call you when you drop a habit →</a></nav>
 </article>
 </main>
 
 <footer class="site-foot"><div>Philipp Tschakert · <a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></div></footer>
 
-<script>const SITE={"name": "Philipp Tschakert", "role": "AI Product Manager", "base": "", "tagline": "I design and run products and systems where business requirements meet technology.", "chips": [], "contact": {"email": "kontakt@philipp-tschakert.de", "linkedin": "https://www.linkedin.com/in/philipp-tschakert/", "github": ""}, "education": [{"degree": "M.Sc. Wirtschaftsinformatik", "school": "TU Ilmenau", "note": "Master's thesis: a digital twin for product data after the sale"}, {"degree": "Bachelor's thesis, 2021", "school": "TU Ilmenau", "note": "Bankruptcy prediction with neural networks"}], "projects": [{"id": "aerial-base-station", "kind": "Master's project · TU Ilmenau (ICS)", "title": "I designed a self-organizing aerial base station: a drone that places a WiFi access point where the users are", "question": "Where should a drone-mounted base station hover to serve its users best, when the only thing you know about them is signal strength?", "approach": "A WiFi hotspot on a 3D-printed mount turns the drone into an access point. A 4G link built with srsRAN and a USRP radio connects it to the network in the ICS lab. For positioning the area is split into nine cells: the drone lands in each, measures the signal strength (RSSI) of every client and settles on the best cell, with a commitment delay before it searches again.", "lesson": "Real hardware sets the rules: the drone must be stable while measuring and should be landed to save energy, so the search space is a handful of cells, not free space.", "lootLabel": "ls stack", "loot": ["3D-printed router mount", "WiFi and 4G (srsRAN)", "USRP B210", "RSSI-based positioning"], "cmd": "drone", "teaserLabel": "Approach", "teaser": "The drone lands in a handful of cells, measures the signal strength of the clients and picks the best cell.", "featured": true, "result": "The mount, the drone with the router and the lab radio setup are built. The positioning strategy and a multi-drone sketch are concepts without flight results."}, {"id": "insolvenzprognose", "title": "I trained deep multi-layer perceptrons on Tesla T4 GPUs to improve bankruptcy forecasting", "kind": "Bachelor's thesis · 2021", "question": "Does deep learning predict bankruptcy better than the simpler models a bank runs today?", "approach": "Partial replication of Barboza, Kimura and Altman (2017): 11 ratios, 9 network architectures, 3 benchmark models.", "result": "The best network reaches 87.3% test accuracy. A random forest reaches 89% and trains in minutes.", "lesson": "Run the simple baseline first. Choose the metric from the cost of each error.", "metric": {"label": "Test accuracy", "value": "87.3%"}, "loot": ["Python", "TensorFlow", "scikit-learn", "XGBoost"], "featured": true, "teaserLabel": "Outcome", "teaser": "Nine deep networks reached up to 87% test accuracy. The study showed what really drives results: data preparation and the cost of errors.", "cmd": "bankruptcy"}, {"id": "ame", "kind": "Accenture · Industry X Hackathon", "title": "I built AME, an Account Memory Engine for Accenture client account leads", "question": "How does a client account lead keep the full picture of a client when the knowledge sits in transcripts, emails and notes?", "approach": "AME ingests meeting transcripts, notes, emails and reports into an Account Brain. Agents keep org charts and stakeholder power maps current, and generate sales meeting briefings and next best actions.", "result": "Built in under 24 hours with a cross-functional team and awarded Best Idea.", "lootLabel": "ls outputs", "loot": ["Meeting briefings", "Stakeholder power maps", "Next best actions"], "lesson": "Let agents keep the source-of-truth documents current. People refine instead of maintain.", "featured": true, "teaserLabel": "Outcome", "teaser": "Awarded Best Idea among five multi-agent solutions. Built in under 24 hours.", "cmd": "ame"}, {"id": "accenture-lotus-notes", "article": false, "kind": "Accenture · financial services", "title": "I took over a critical product launch as interim product manager: Lotus Notes migration for 800 institutes", "question": "How do you launch a critical replacement for a legacy system when 800 institutes depend on it?", "approach": "Interim product manager for the launch of the service on the new platform (Banking Workspace). Stakeholder management, steering and commissioning the development team, reporting to the steering committee, working with the business units.", "lesson": "Influencing without authority: the work runs on alignment, not on a reporting line.", "metric": {"label": "Institutes in scope", "value": "800"}, "loot": ["Stakeholder management", "Steering committee", "Dev team steering", "Legacy migration"], "cmd": "launch", "teaserLabel": "Role", "teaser": "Interim product manager for the launch on the new platform. Influencing without authority: the work runs on alignment, not on a reporting line."}, {"id": "digitaler-zwilling", "title": "I built a digital twin that keeps product data flowing after the sale", "kind": "Master's thesis · TU Ilmenau", "question": "How do you design a smart product so that it stays useful to the maker once it is in the customer's home?", "approach": "Design science research: a digital twin that feeds product data back to the maker after the sale, built in four phases and tested on a start-up's indoor garden.", "result": "Phases 1 to 3 run: live monitoring, climate history, plant recognition. Phase 4, adaptive lighting, is a concept.", "lesson": "Start from the use case, then pick the sensor. Build a simulator early.", "metric": {"label": "Phases built", "value": "3 of 4"}, "loot": ["MQTT", "Node-RED", "Raspberry Pi", "Firebase", "FlutterFlow"], "cmd": "twin", "teaserLabel": "Outcome", "teaser": "Sensors, a cloud backend, an app prototype and a remote lab connection. Three of four phases built."}, {"id": "connected-car", "title": "I designed the tax API for a multi-tenant car connectivity platform", "kind": "Project report · 2019 to 2021", "question": "What makes a connectivity platform for carmakers hard, once the technology works?", "approach": "Two years at the edge of business and engineering: UX tests, solution design, reporting, process maps.", "result": "Four areas decide quality: multi-tenancy, cross-border tax, the order-to-activation chain, and billing by traffic type.", "lesson": "Configuration beats custom builds. Design the failure cases first.", "metric": {"label": "Tax systems", "value": "3"}, "loot": ["Power BI", "Solution design", "UX testing"], "cmd": "tax-api", "teaserLabel": "Outcome", "teaser": "One platform for several carmakers, dozens of markets and three tax systems."}, {"id": "lte-load-balancing", "article": false, "kind": "Master's seminar · mobile communications", "title": "I built a Grafana dashboard to analyse load balancing between neighbouring LTE cells", "question": "When one LTE cell is overloaded and its neighbour has room, how do you see whether load balancing actually works?", "approach": "Literature study on mobility load balancing, a self-organizing network function: it shifts coverage between cells through the handover offset (CIO) so that load evens out. Python scripts inspected the simulation data and wrote it to CSV, and a Grafana dashboard visualised it. KPIs: unsatisfied users over time, load across cells, hysteresis, system capacity.", "lootLabel": "ls stack", "loot": ["Python", "Grafana", "CSV data pipeline", "LTE KPIs"], "cmd": "lte", "teaserLabel": "Approach", "teaser": "Python prepares the simulation data. A Grafana dashboard shows load across cells and unsatisfied users over time."}, {"id": "ai-procurement-outbound", "title": "I designed a go-to-market experiment for a B2B AI startup and automated lead qualification", "kind": "Go-to-market · Case study · 2026", "question": "Which single experiment shows an AI-procurement startup the most about its market in two weeks, and how can one person run and evaluate it?", "approach": "Ten customer calls coded on the same fields, one ICP, a ten-day outbound test with a decision rule set in advance, and an AI skill that qualifies leads with a source for every field.", "result": "Seven of ten calls fit one profile. On 30 test companies the skill landed within one point of my blind hand scores in 93% of cases.", "lesson": "A decision rule written before the data matters more than the exact budget or time estimate.", "metric": {"label": "Within one point of hand score", "value": "93%"}, "loot": ["Go-to-market", "ICP", "Outbound", "Lead qualification", "AI evaluation", "CRM"], "cmd": "gtm", "teaserLabel": "Outcome", "teaser": "A ten-day outbound test with a day-10 decision rule, plus an AI skill that automates lead qualification. Client name withheld."}, {"id": "callout", "kind": "Own product · AI-first, MCP-first", "title": "I'm building Callout, an MCP connector that lets Claude call you when you drop a habit", "question": "Claude already sees your calendar. What if it could also call you when you skip a habit?", "approach": "An MCP server lets Claude or any other agent assign a Callout to a habit. A rules layer decides whether a call may happen: consent, quiet hours, weekly limit. An AI voice call then asks what got in the way and offers a new slot. A companion app only enables the call.", "status": "Concept written. Build starts with the MCP server and a companion web app.", "lootLabel": "ls scope", "loot": ["MCP server", "AI voice calls", "Evals", "Guardrails", "Rules layer"], "hypothesis": "Calls create more commitment than push reminders. Tested against a baseline week, with 10 to 12 testers over two weeks.", "evals": "About 30 conversation situations with expected behaviour: excuses, anger, time pressure, opt-out. Every voice variant and version runs against them.", "guardrails": "The rules layer decides whether to call, the model only talks. Agents can request a Callout, not override limits.", "teaserLabel": "Status", "teaser": "Concept stage. Hypotheses, evals and guardrails are defined. Try the rules layer yourself in the case study.", "cmd": "callout"}], "prefix": "M.Sc. "};</script>
+<script>const SITE={"name": "Philipp Tschakert", "role": "AI Product Manager", "base": "", "tagline": "I design and run products and systems where business requirements meet technology.", "chips": [], "contact": {"email": "kontakt@philipp-tschakert.de", "linkedin": "https://www.linkedin.com/in/philipp-tschakert/", "github": ""}, "education": [{"degree": "M.Sc. Wirtschaftsinformatik", "school": "TU Ilmenau", "note": "Master's thesis: a digital twin for product data after the sale"}, {"degree": "Bachelor's thesis, 2021", "school": "TU Ilmenau", "note": "Bankruptcy prediction with neural networks"}], "projects": [{"id": "aerial-base-station", "kind": "Master's project · TU Ilmenau (ICS)", "title": "I designed a self-organizing aerial base station: a drone that places a WiFi access point where the users are", "question": "Where should a drone-mounted base station hover to serve its users best, when the only thing you know about them is signal strength?", "approach": "A WiFi hotspot on a 3D-printed mount turns the drone into an access point. A 4G link built with srsRAN and a USRP radio connects it to the network in the ICS lab. For positioning the area is split into nine cells: the drone lands in each, measures the signal strength (RSSI) of every client and settles on the best cell, with a commitment delay before it searches again.", "lesson": "Real hardware sets the rules: the drone must be stable while measuring and should be landed to save energy, so the search space is a handful of cells, not free space.", "lootLabel": "ls stack", "loot": ["3D-printed router mount", "WiFi and 4G (srsRAN)", "USRP B210", "RSSI-based positioning"], "cmd": "drone", "teaserLabel": "Approach", "teaser": "The drone lands in a handful of cells, measures the signal strength of the clients and picks the best cell.", "featured": true, "result": "The mount, the drone with the router and the lab radio setup are built. The positioning strategy and a multi-drone sketch are concepts without flight results."}, {"id": "insolvenzprognose", "title": "I trained deep multi-layer perceptrons on Tesla T4 GPUs to improve bankruptcy forecasting", "kind": "Bachelor's thesis · 2021", "question": "Does deep learning predict bankruptcy better than the simpler models a bank runs today?", "approach": "Partial replication of Barboza, Kimura and Altman (2017): 11 ratios, 9 network architectures, 3 benchmark models.", "result": "The best network reaches 87.3% test accuracy. A random forest reaches 89% and trains in minutes.", "lesson": "Run the simple baseline first. Choose the metric from the cost of each error.", "metric": {"label": "Test accuracy", "value": "87.3%"}, "loot": ["Python", "TensorFlow", "scikit-learn", "XGBoost"], "featured": true, "teaserLabel": "Outcome", "teaser": "Nine deep networks reached up to 87% test accuracy. The study showed what really drives results: data preparation and the cost of errors.", "cmd": "bankruptcy"}, {"id": "ame", "kind": "Accenture · Industry X Hackathon", "title": "I built AME, an Account Memory Engine for Accenture client account leads", "question": "How does a client account lead keep the full picture of a client when the knowledge sits in transcripts, emails and notes?", "approach": "AME ingests meeting transcripts, notes, emails and reports into an Account Brain. Agents keep org charts and stakeholder power maps current, and generate sales meeting briefings and next best actions.", "result": "Built in under 24 hours with a cross-functional team and awarded Best Idea.", "lootLabel": "ls outputs", "loot": ["Meeting briefings", "Stakeholder power maps", "Next best actions"], "lesson": "Let agents keep the source-of-truth documents current. People refine instead of maintain.", "featured": true, "teaserLabel": "Outcome", "teaser": "Awarded Best Idea among five multi-agent solutions. Built in under 24 hours.", "cmd": "ame"}, {"id": "accenture-lotus-notes", "article": false, "kind": "Accenture · financial services", "title": "I took over a critical product launch as interim product manager: Lotus Notes migration for 800 institutes", "question": "How do you launch a critical replacement for a legacy system when 800 institutes depend on it?", "approach": "Interim product manager for the launch of the service on the new platform (Banking Workspace). Stakeholder management, steering and commissioning the development team, reporting to the steering committee, working with the business units.", "lesson": "Influencing without authority: the work runs on alignment, not on a reporting line.", "metric": {"label": "Institutes in scope", "value": "800"}, "loot": ["Stakeholder management", "Steering committee", "Dev team steering", "Legacy migration"], "cmd": "launch", "teaserLabel": "Role", "teaser": "Interim product manager for the launch on the new platform. Influencing without authority: the work runs on alignment, not on a reporting line."}, {"id": "digitaler-zwilling", "title": "I built a digital twin that keeps product data flowing after the sale", "kind": "Master's thesis · TU Ilmenau", "question": "How do you design a smart product so that it stays useful to the maker once it is in the customer's home?", "approach": "Design science research: a digital twin that feeds product data back to the maker after the sale, built in four phases and tested on a start-up's indoor garden.", "result": "Phases 1 to 3 run: live monitoring, climate history, plant recognition. Phase 4, adaptive lighting, is a concept.", "lesson": "Start from the use case, then pick the sensor. Build a simulator early.", "metric": {"label": "Phases built", "value": "3 of 4"}, "loot": ["MQTT", "Node-RED", "Raspberry Pi", "Firebase", "FlutterFlow"], "cmd": "twin", "teaserLabel": "Outcome", "teaser": "Sensors, a cloud backend, an app prototype and a remote lab connection. Three of four phases built."}, {"id": "connected-car", "title": "I designed the tax API for a multi-tenant car connectivity platform", "kind": "Project report · 2019 to 2021", "question": "What makes a connectivity platform for carmakers hard, once the technology works?", "approach": "Two years at the edge of business and engineering: UX tests, solution design, reporting, process maps.", "result": "Four areas decide quality: multi-tenancy, cross-border tax, the order-to-activation chain, and billing by traffic type.", "lesson": "Configuration beats custom builds. Design the failure cases first.", "metric": {"label": "Tax systems", "value": "3"}, "loot": ["Power BI", "Solution design", "UX testing"], "cmd": "tax-api", "teaserLabel": "Outcome", "teaser": "One platform for several carmakers, dozens of markets and three tax systems."}, {"id": "lte-load-balancing", "article": false, "kind": "Master's seminar · mobile communications", "title": "I built a Grafana dashboard to analyse load balancing between neighbouring LTE cells", "question": "When one LTE cell is overloaded and its neighbour has room, how do you see whether load balancing actually works?", "approach": "Literature study on mobility load balancing, a self-organizing network function: it shifts coverage between cells through the handover offset (CIO) so that load evens out. Python scripts inspected the simulation data and wrote it to CSV, and a Grafana dashboard visualised it. KPIs: unsatisfied users over time, load across cells, hysteresis, system capacity.", "lootLabel": "ls stack", "loot": ["Python", "Grafana", "CSV data pipeline", "LTE KPIs"], "cmd": "lte", "teaserLabel": "Approach", "teaser": "Python prepares the simulation data. A Grafana dashboard shows load across cells and unsatisfied users over time."}, {"id": "ai-procurement-outbound", "title": "I designed a go-to-market experiment for a B2B AI startup and automated lead qualification", "kind": "Go-to-market · Case study · 2026", "question": "Which single experiment shows an AI-procurement startup the most about its market in two weeks, and how can one person run and evaluate it?", "approach": "Ten customer calls coded on the same fields, one ICP, a ten-day outbound test with a decision rule set in advance, and an AI skill that qualifies leads with a source for every field.", "result": "Seven of ten calls fit one profile. On 30 test companies the skill landed within one point of my blind hand scores in 93% of cases.", "lesson": "A decision rule written before the data matters more than the exact budget or time estimate.", "metric": {"label": "Within one point of hand score", "value": "93%"}, "loot": ["Go-to-market", "ICP", "Outbound", "Lead qualification", "AI evaluation", "CRM"], "cmd": "gtm", "teaserLabel": "Outcome", "teaser": "A ten-day outbound test with a day-10 decision rule, plus an AI skill that automates lead qualification. Client name withheld."}, {"id": "simulation", "kind": "Course project · TU Ilmenau · 2021", "title": "I simulated a wafer fab to test whether a new machine pays off, and the data said no", "question": "Does a new machine raise the output of a wafer fab enough to be worth buying?", "approach": "Discrete-event model in AnyLogic, warm-up analysis over 100 runs, full factorial design with 64 settings and 6,400 runs, two-sample t-test.", "result": "M2 produces 14.07 orders in 120 hours, M1 14.01 (p = 0.55). Not measurably better, so keep M1.", "lesson": "Statistical significance says whether a gain is real. Only the business case says whether it matters.", "lootLabel": "ls stack", "loot": ["AnyLogic", "Discrete-event simulation", "Design of experiments", "Regression", "t-test", "Power BI"], "cmd": "sim", "teaserLabel": "Outcome", "teaser": "The new machine adds 0.06 orders in 120 hours, which cannot be told from noise. Recommendation: keep the old one."}, {"id": "callout", "kind": "Own product · AI-first, MCP-first", "title": "I'm building Callout, an MCP connector that lets Claude call you when you drop a habit", "question": "Claude already sees your calendar. What if it could also call you when you skip a habit?", "approach": "An MCP server lets Claude or any other agent assign a Callout to a habit. A rules layer decides whether a call may happen: consent, quiet hours, weekly limit. An AI voice call then asks what got in the way and offers a new slot. A companion app only enables the call.", "status": "Concept written. Build starts with the MCP server and a companion web app.", "lootLabel": "ls scope", "loot": ["MCP server", "AI voice calls", "Evals", "Guardrails", "Rules layer"], "hypothesis": "Calls create more commitment than push reminders. Tested against a baseline week, with 10 to 12 testers over two weeks.", "evals": "About 30 conversation situations with expected behaviour: excuses, anger, time pressure, opt-out. Every voice variant and version runs against them.", "guardrails": "The rules layer decides whether to call, the model only talks. Agents can request a Callout, not override limits.", "teaserLabel": "Status", "teaser": "Concept stage. Hypotheses, evals and guardrails are defined. Try the rules layer yourself in the case study.", "cmd": "callout"}], "prefix": "M.Sc. "};</script>
 <script>
 /* Ansichten ueber den Hash: Artikel-ID zeigt den Artikel, alles andere die Startseite. */
 (function(){
@@ -3544,6 +3793,156 @@ function add(){
 }
 new MutationObserver(add).observe(out,{childList:true}); add();
 if(!reduce){var base=[-62,-48,-71];setInterval(function(){[1,2,3].forEach(function(i){var e=document.getElementById('hm-hr'+i);if(e)e.textContent=base[i-1]+Math.round(Math.random()*4-2)})},1400)}
+})();
+</script>
+<script>
+/* Case study: wafer fab simulation */
+(function(){
+'use strict';
+var root=document.getElementById('simulation');if(!root)return;
+var REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(id){return document.getElementById(id)};
+var NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,x,y,s,attrs){var t=el('text',Object.assign({x:x,y:y},attrs||{}),parent);t.textContent=s;return t}
+function f2(v){return v.toFixed(2)}
+function f3(v){return v.toFixed(3)}
+
+/* hero: replication counter and model clock */
+if(REDUCED){root.querySelectorAll('animateMotion').forEach(function(a){a.parentNode.remove()})}
+else{
+  var run=1,clock=0;
+  setInterval(function(){if(document.hidden||!root.offsetParent)return;
+    clock+=25;if(clock>995){clock=0;run=run%100+1;$('sm-run').textContent=run}
+    $('sm-clock').textContent=clock},180);
+}
+
+/* stations reveal */
+(function(){
+  var items=[].slice.call($('sm-stations').children);
+  function show(){items.forEach(function(li,i){setTimeout(function(){li.classList.add('in')},REDUCED?0:i*110)})}
+  if(REDUCED||!('IntersectionObserver' in window)){show();return}
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){show();io.disconnect()}},{threshold:.2});io.observe($('sm-stations'));
+})();
+
+/* Fig: warm-up. Values read off the original chart (100 runs, every 25 h). */
+(function(){
+  var MEAN=[0,.065,.083,.09,.092,.097,.099,.1,.102,.103,.104,.105,.104,.106,.106,.107,.106,.108,.108,.109,.109,.11,.11,.111,.11,.111,.112,.111,.112,.112,.112,.113,.112,.113,.113,.113,.113,.114,.114,.114,.114,.114,.114,.114,.114,.113,.114,.114,.114,.114,.114,.114,.114,.114,.113,.114,.114,.113,.114,.114,.114];
+  var MAX=[0,.08,.1,.106,.11,.112,.114,.115,.116,.116,.116,.117,.117,.117,.117,.117,.118,.118,.118,.118,.118,.117,.117,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.118,.119,.119,.118,.119,.118,.118];
+  var MIN=[0,0,.02,.027,.03,.04,.06,.063,.065,.062,.08,.065,.073,.074,.063,.083,.072,.082,.082,.084,.09,.091,.091,.094,.083,.09,.092,.09,.083,.088,.081,.088,.083,.09,.094,.102,.094,.096,.098,.096,.09,.098,.098,.093,.1,.096,.096,.1,.1,.096,.097,.096,.098,.1,.1,.098,.09,.1,.101,.102,.102];
+  var svg=$('sm-warm'),X0=62,X1=780,Y0=292,Y1=24,TM=1500,RM=.125;
+  var sx=function(t){return X0+(X1-X0)*t/TM},sy=function(r){return Y0-(Y0-Y1)*r/RM};
+  var g=el('g',{'font-size':12,fill:'#a8a29c'},svg);
+  [0,.025,.05,.075,.1,.125].forEach(function(r){el('line',{x1:X0,x2:X1,y1:sy(r),y2:sy(r),stroke:'rgba(255,255,255,.07)'},g);txt(g,X0-8,sy(r)+4,r.toFixed(3),{'text-anchor':'end','class':'sm-t-mono'})});
+  [0,250,500,750,1000,1250,1500].forEach(function(t){txt(g,sx(t),Y0+20,t+' h',{'text-anchor':'middle','class':'sm-t-mono'})});
+  function line(a,color,w,dash){var d=a.map(function(v,i){return (i?'L':'M')+sx(i*25).toFixed(1)+','+sy(v).toFixed(1)}).join('');
+    var p=el('path',{d:d,fill:'none',stroke:color,'stroke-width':w,'stroke-linejoin':'round'},svg);if(dash)p.setAttribute('stroke-dasharray',dash);
+    if(!REDUCED){var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.style.transition='stroke-dashoffset 2.2s ease-out';p.dataset.len=L}return p}
+  var band=el('path',{fill:'rgba(127,176,255,.08)'},svg);
+  band.setAttribute('d',MAX.map(function(v,i){return (i?'L':'M')+sx(i*25)+','+sy(v)}).join('')+MIN.slice().reverse().map(function(v,i){return 'L'+sx((MIN.length-1-i)*25)+','+sy(v)}).join('')+'Z');
+  var paths=[line(MAX,'#3d5f99',1.6),line(MIN,'#ff6a3d',1.8),line(MEAN,'#7fb0ff',2.6)];
+  var lg=el('g',{'font-size':12.5},svg);
+  [['mean of 100 runs','#7fb0ff'],['fastest run','#3d5f99'],['slowest run','#ff6a3d']].forEach(function(l,i){var x=X0+12+i*150;el('rect',{x:x,y:Y1+2,width:14,height:3,rx:1.5,fill:l[1]},lg);txt(lg,x+20,Y1+8,l[0],{fill:'#d8d1c9'})});
+  el('line',{x1:sx(600),x2:sx(600),y1:Y1+18,y2:Y0,stroke:'rgba(255,255,255,.25)','stroke-dasharray':'3 4'},svg);
+  txt(svg,sx(600)-6,Y0-8,'600 h: mean settled',{'text-anchor':'end',fill:'#a8a29c','font-size':11.5});
+  var cut=el('g',{},svg),cl=el('line',{y1:Y1+18,y2:Y0,stroke:'#ff6a3d','stroke-width':2},cut),
+      cs=el('rect',{y:Y1+18,height:Y0-Y1-18,fill:'rgba(13,11,10,.55)',x:X0},svg),
+      ct=txt(cut,0,Y0-8,'',{fill:'#ff6a3d','font-size':12,'font-weight':600}),
+      dots=[0,1,2].map(function(i){return el('circle',{r:4.5,fill:['#7fb0ff','#3d5f99','#ff6a3d'][i],stroke:'#0d0b0a','stroke-width':2},cut)});
+  svg.insertBefore(cs,cut);
+  var FINAL=MEAN.slice(-20).reduce(function(a,b){return a+b},0)/20;
+  function upd(){var t=+$('sm-cut').value,i=t/25,x=sx(t);
+    cl.setAttribute('x1',x);cl.setAttribute('x2',x);cs.setAttribute('width',Math.max(0,x-X0));
+    ct.setAttribute('x',x+6);ct.textContent='measure from '+t+' h';
+    [MEAN,MAX,MIN].forEach(function(a,k){dots[k].setAttribute('cx',x);dots[k].setAttribute('cy',sy(a[i]))});
+    var gap=(FINAL-MIN[i])/FINAL*100,bias=(FINAL-MEAN[i])/FINAL*100;
+    $('sm-warmOut').innerHTML='At '+t+' h: slowest run <b>'+f3(MIN[i])+'</b>, fastest <b>'+f3(MAX[i])+'</b>, mean <b>'+f3(MEAN[i])+'</b>.<br>'+
+      (bias>4?'The mean is still '+bias.toFixed(0)+'% under its final level. Measuring from here would understate output.':
+       gap>12?'The mean looks settled, but the slowest run is still '+gap.toFixed(0)+'% behind. Too early for a fair comparison.':
+       'Mean and slowest run have settled. Safe to measure from here.')}
+  $('sm-cut').addEventListener('input',upd);upd();
+  if(!REDUCED){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){paths.forEach(function(p){p.style.strokeDashoffset=0});io.disconnect()}},{threshold:.3});io.observe(svg)}
+})();
+
+/* Fig: factorial design heatmap. DOE[chem][cutting][lapping] = mean output in 120 h over 100 runs. */
+(function(){
+  var LAP=[7,8,9,10],CUT=[90,100,110,120],CHEM=[30,40,50,60];
+  var V={30:[14.12,13.86,14.24,13.96,14.05,14.13,13.88,13.77,13.97,13.96,14.04,13.92,13.9,13.93,13.94,13.8],
+         40:[13.97,14.04,13.99,13.98,13.97,13.92,13.97,14.06,14.03,13.94,13.87,13.99,14.09,14.05,13.91,13.88],
+         50:[14.01,14.03,13.86,14.02,13.94,13.88,14.01,13.81,13.99,14.04,14.08,13.9,14.11,13.88,13.97,14.13],
+         60:[13.99,13.9,14.08,14.14,14.12,14.01,14.04,14.04,13.9,13.97,13.86,13.92,13.92,13.91,13.97,14.13]};
+  var STOPS=[[27,42,68],[127,176,255],[255,210,184],[255,106,61]];
+  function col(u){u=Math.max(0,Math.min(1,u))*3;var i=Math.min(2,Math.floor(u)),f=u-i,a=STOPS[i],b=STOPS[i+1];
+    return [0,1,2].map(function(k){return Math.round(a[k]+(b[k]-a[k])*f)})}
+  var chem=30,zoom=true,heat=$('sm-heat');
+  var bc=$('sm-chem');CHEM.forEach(function(c){var b=document.createElement('button');b.type='button';b.dataset.c=c;b.textContent=c+' min';bc.appendChild(b)});
+  function draw(){
+    var lo=zoom?13.75:0,hi=zoom?14.25:15,vals=V[chem],h='<div class="sm-h"></div>';
+    CUT.forEach(function(c){h+='<div class="sm-h">'+c+'</div>'});
+    LAP.forEach(function(l,r){h+='<div class="sm-h sm-row">lap/pol '+l+'</div>';
+      CUT.forEach(function(c,k){var v=vals[k*4+r],rgb=col((v-lo)/(hi-lo)),light=rgb[0]*.3+rgb[1]*.59+rgb[2]*.11>150;
+        h+='<div class="sm-c" style="background:rgb('+rgb+');color:'+(light?'#1a0c07':'#fff')+'" title="lapping/polishing '+l+' min, cutting '+c+' min, chemical '+chem+' min: '+v+'">'+f2(v)+'</div>'})});
+    heat.innerHTML=h;
+    $('sm-sLo').textContent=lo.toFixed(2);$('sm-sHi').textContent=hi.toFixed(2);
+    [].forEach.call(bc.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',+b.dataset.c===chem)});
+    [].forEach.call($('sm-zoom').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',(b.dataset.z==='1')===zoom)});
+    var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);
+    $('sm-heatOut').innerHTML='Chemical treatment '+chem+' min: lowest <b>'+f2(mn)+'</b>, highest <b>'+f2(mx)+'</b>, a spread of '+f2(mx-mn)+' orders.<br>'+
+      (zoom?'Each cell is a mean of 100 runs with a standard error of about 0.07. Most of this spread is noise.':'On a scale from zero, all 64 settings produce the same: about 14 orders in 120 hours.');
+  }
+  bc.addEventListener('click',function(e){var b=e.target.closest('button');if(b){chem=+b.dataset.c;draw()}});
+  $('sm-zoom').addEventListener('click',function(e){var b=e.target.closest('button');if(b){zoom=b.dataset.z==='1';draw()}});
+  draw();
+})();
+
+/* Fig: regression coefficients, scaled to the full tested range */
+(function(){
+  var R=[['lapping/polishing','7 → 10 min',3,-.0101875,-.031068,.0106931,.333],
+         ['chemical treatment','30 → 60 min',30,.0008062,-.0012818,.0028943,.443],
+         ['cutting','90 → 120 min',30,-.0013937,-.0034818,.0006943,.187]];
+  var W=400,A=.15,sx=function(v){return W/2+v/A*(W/2-10)};
+  var h='<div class="sm-coef">';
+  R.forEach(function(r){var e=r[3]*r[2],lo=r[4]*r[2],hi=r[5]*r[2];
+    h+='<span>'+r[0]+'<br><span style="color:var(--muted);font-size:11.5px">'+r[1]+'</span></span>'+
+      '<svg viewBox="0 0 '+W+' 26" preserveAspectRatio="none" aria-label="'+r[0]+': effect '+(e>=0?'+':'')+e.toFixed(3)+', 95% interval '+lo.toFixed(3)+' to '+hi.toFixed(3)+'">'+
+      '<line x1="'+sx(0)+'" x2="'+sx(0)+'" y1="0" y2="26" stroke="rgba(255,255,255,.35)" stroke-dasharray="2 3"/>'+
+      '<line x1="'+sx(lo)+'" x2="'+sx(hi)+'" y1="13" y2="13" stroke="#7fb0ff" stroke-width="4" stroke-linecap="round" opacity=".55"/>'+
+      '<circle cx="'+sx(e)+'" cy="13" r="6" fill="#ff6a3d"/></svg>'+
+      '<span class="sm-p">'+(e>=0?'+':'')+e.toFixed(3)+'<br>p = '+r[6].toFixed(2)+'</span>'});
+  h+='<span></span><div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)"><span>−0.15</span><span>0</span><span>+0.15</span></div><span></span></div>';
+  $('sm-coef').innerHTML=h;
+})();
+
+/* Fig: t-test, two sampling distributions */
+(function(){
+  var svg=$('sm-tt'),X0=50,X1=770,LO=13.7,HI=14.35,sx=function(v){return X0+(X1-X0)*(v-LO)/(HI-LO)},BASE=150;
+  var M=[{n:'M1 · current',m:14.01,se:.0688946,ci:[13.8733,14.1467],c:'#7fb0ff',y:186},{n:'M2 · new',m:14.07,se:.0714284,ci:[13.92827,14.21173],c:'#ff6a3d',y:214}];
+  var g=el('g',{'font-size':12,fill:'#a8a29c'},svg);
+  [13.7,13.8,13.9,14,14.1,14.2,14.3].forEach(function(v){el('line',{x1:sx(v),x2:sx(v),y1:20,y2:BASE,stroke:'rgba(255,255,255,.06)'},g);txt(g,sx(v),240,v.toFixed(1),{'text-anchor':'middle','class':'sm-t-mono'})});
+  el('line',{x1:X0,x2:X1,y1:BASE,y2:BASE,stroke:'rgba(255,255,255,.2)'},svg);
+  M.forEach(function(q,k){
+    var pts=[],peak=1/(q.se*Math.sqrt(2*Math.PI)),i,v;
+    for(i=0;i<=160;i++){v=LO+(HI-LO)*i/160;pts.push([sx(v),BASE-118*Math.exp(-.5*Math.pow((v-q.m)/q.se,2))])}
+    var d='M'+sx(LO)+','+BASE+pts.map(function(p){return 'L'+p[0].toFixed(1)+','+p[1].toFixed(1)}).join('')+'L'+sx(HI)+','+BASE+'Z';
+    var p=el('path',{d:d,fill:q.c,'fill-opacity':.16,stroke:q.c,'stroke-width':2},svg);
+    if(!REDUCED){p.style.transformOrigin='0 '+BASE+'px';p.style.transform='scaleY(0)';p.style.transition='transform 1.2s cubic-bezier(.2,.8,.2,1) '+(k*.25)+'s';p.classList.add('sm-grow')}
+    el('line',{x1:sx(q.ci[0]),x2:sx(q.ci[1]),y1:q.y,y2:q.y,stroke:q.c,'stroke-width':4,'stroke-linecap':'round'},svg);
+    el('circle',{cx:sx(q.m),cy:q.y,r:6,fill:q.c,stroke:'#0d0b0a','stroke-width':2},svg);
+    txt(svg,sx(q.ci[1])+12,q.y+4,q.n+' · '+q.m.toFixed(2),{fill:'#d8d1c9','font-size':12.5});
+    el('line',{x1:sx(q.m),x2:sx(q.m),y1:BASE-118,y2:BASE,stroke:q.c,'stroke-dasharray':'3 4',opacity:.6},svg);
+  });
+  txt(svg,X0,26,'difference −0.06 · 95% CI −0.26 to +0.14 · p = 0.55',{fill:'#d8d1c9','font-size':12.5,'class':'sm-t-mono'});
+  if(!REDUCED){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){[].forEach.call(svg.querySelectorAll('.sm-grow'),function(p){p.style.transform='scaleY(1)'});io.disconnect()}},{threshold:.3});io.observe(svg)}
+})();
+
+/* Fig: runs needed per machine (alpha 5% two-sided, power 80%, sd 0.7) */
+(function(){
+  var SD=.7,Z=1.959964+.841621,BASE=14.01;
+  function upd(){var d=+$('sm-delta').value,n=Math.ceil(2*Math.pow(Z*SD/d,2));
+    $('sm-powOut').innerHTML='To detect a gain of <b>'+f2(d)+'</b> orders (+'+(d/BASE*100).toFixed(1)+'% output) you need <b>'+n.toLocaleString('en-US')+'</b> runs per machine.<br>'+
+      (n>100?'With 100 runs per machine, a gain this small stays invisible.':'100 runs per machine are enough to see this gain.')}
+  $('sm-delta').addEventListener('input',upd);upd();
+})();
 })();
 </script>
 </body>
