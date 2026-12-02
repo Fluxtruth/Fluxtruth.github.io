@@ -1061,6 +1061,164 @@ h1{letter-spacing:-.03em}
 }
 @media (prefers-reduced-motion:reduce){#ai-procurement-outbound .po-reveal,#ai-procurement-outbound .po-fill,#ai-procurement-outbound .po-cmp .t,#ai-procurement-outbound .po-dot,#ai-procurement-outbound .po-ax .p{transition:none!important}#ai-procurement-outbound .po-reveal{opacity:1;transform:none}}
 
+/* Case study: LTE mobility load balancing (prefix lb-) */
+#lte-load-balancing{
+--lb-hot:#ff6a3d; --lb-cool:#7fb0ff; --lb-ok:#7fd8a6; --lb-warn:#f0c14b;
+& .wrap{max-width:44rem;margin:0 auto;padding:2.5rem 1.15rem 4rem}
+& header{border-bottom:2px solid var(--ink);padding-bottom:1.6rem;margin-bottom:2rem}
+& .eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 .9rem}
+& h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,6.2vw,3.1rem);line-height:1.06;letter-spacing:-.03em;margin:0 0 1rem;text-wrap:balance}
+& .lead{font-size:1.22rem;line-height:1.5;color:var(--muted);margin:0 0 1.2rem}
+& .meta{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+& .lb-pills{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 1.1rem}
+& .lb-pills span{font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:.15rem .6rem;color:var(--muted)}
+& h2{font-family:var(--display);font-weight:700;font-size:1.65rem;line-height:1.15;letter-spacing:-.02em;margin:3.2rem 0 .6rem;text-wrap:balance}
+& .lb-no{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:3rem 0 -2.7rem}
+& p{margin:.7rem 0}
+& .lb-sub{color:var(--muted)}
+& ul.lb-list{list-style:none;padding:0;margin:.6rem 0}
+& ul.lb-list li{position:relative;padding-left:1.3rem;margin:.45rem 0;line-height:1.5}
+& ul.lb-list li::before{content:">";position:absolute;left:0;font-family:var(--mono);color:var(--accent)}
+& figure{margin:1.6rem -.4rem;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.025) 42%,rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.13);border-radius:22px;-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);padding:1.2rem 1.1rem 1.1rem;font-family:var(--display);position:relative}
+& .fig-no{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 .3rem}
+& .fig-title{font-weight:700;font-size:1.16rem;line-height:1.25;margin:0 0 1rem;text-wrap:balance}
+& figcaption{font-size:.8rem;line-height:1.45;color:var(--muted);margin-top:1rem;padding-top:.8rem;border-top:1px solid rgba(255,255,255,.12)}
+& svg{display:block;width:100%;height:auto;overflow:visible}
+& .lb-mono{font-family:var(--mono)}
+/* grid cards */
+& .lb-g{display:grid;gap:.7rem}
+& .lb-g2{grid-template-columns:repeat(2,1fr)}
+& .lb-g3{grid-template-columns:repeat(3,1fr)}
+& .lb-g4{grid-template-columns:repeat(4,1fr)}
+& .lb-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:.8rem .9rem;font-size:.9rem;line-height:1.45}
+& .lb-card b{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem;font-weight:500}
+& .lb-card.hot{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+& .lb-card small{display:block;font-family:var(--mono);font-size:.68rem;color:var(--muted);margin-top:.4rem}
+& .lb-kpi b{font-family:var(--mono);font-size:1.5rem;letter-spacing:-.02em;text-transform:none;color:var(--accent);margin-bottom:.2rem}
+& .lb-kpi span{font-size:.78rem;color:var(--muted);line-height:1.35;display:block}
+@media (max-width:40rem){& .lb-g3,& .lb-g4{grid-template-columns:1fr 1fr}& .lb-g2{grid-template-columns:1fr}}
+@media (max-width:28rem){& .lb-g3,& .lb-g4{grid-template-columns:1fr}}
+/* reveal */
+& .lb-reveal{opacity:0;transform:translateY(14px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+& .lb-reveal.in{opacity:1;transform:none}
+& .lb-stagger>*{opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+& .in .lb-stagger>*,& .lb-stagger.in>*{opacity:1;transform:none}
+& .lb-stagger>*:nth-child(2){transition-delay:.12s}& .lb-stagger>*:nth-child(3){transition-delay:.24s}& .lb-stagger>*:nth-child(4){transition-delay:.36s}
+/* segmented control */
+& .lb-seg{display:inline-flex;gap:.25rem;padding:.25rem;border:1px solid rgba(255,255,255,.14);border-radius:99px;background:rgba(0,0,0,.25);margin:0 0 .9rem}
+& .lb-seg button{font:inherit;font-family:var(--mono);font-size:.72rem;letter-spacing:.03em;color:var(--muted);background:transparent;border:0;border-radius:99px;padding:.35rem .8rem;cursor:pointer;transition:background .3s,color .3s}
+& .lb-seg button[aria-pressed="true"]{background:var(--accent);color:#141212}
+& .lb-seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* hex map */
+& .lb-hexwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1rem;align-items:center}
+@media (max-width:40rem){& .lb-hexwrap{grid-template-columns:1fr}}
+& .lb-sec{stroke:#0d0b0a;stroke-width:1.6;transition:fill 1s cubic-bezier(.2,.7,.2,1),opacity .6s;cursor:pointer;outline:none}
+& .lb-sec:hover,& .lb-sec:focus-visible,& .lb-sec.sel{stroke:#fff;stroke-width:2.2}
+& .lb-site{fill:none;stroke:rgba(255,255,255,.55);stroke-width:2.4;pointer-events:none}
+& .lb-hexlab{font-family:var(--mono);font-size:12px;fill:#f3eee8;pointer-events:none;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:3px}
+& .lb-pulse{fill:none;stroke:var(--lb-hot);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:lbPulse 2.4s ease-out infinite}
+& .lb-pulse.b{animation-delay:1.2s}
+@keyframes lbPulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+& .lb-hexmap .lb-sec{opacity:0}
+& .lb-hexmap.in .lb-sec{opacity:1}
+& .lb-info{font-size:.9rem;line-height:1.45}
+& .lb-info .big{font-family:var(--mono);font-size:2.4rem;line-height:1;color:var(--accent);letter-spacing:-.03em;display:block;margin:.2rem 0 .35rem}
+& .lb-info .cell{font-family:var(--mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+& .lb-scale{margin-top:1rem;font-family:var(--mono);font-size:.66rem;color:var(--muted)}
+& .lb-scale i{display:block;height:.5rem;border-radius:99px;background:linear-gradient(90deg,#2a2220,#7a2a12 35%,#ff6a3d 75%,#ffd08a);margin:.3rem 0}
+& .lb-scale div{display:flex;justify-content:space-between}
+/* CIO simulator */
+& .lb-ctl{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;font-family:var(--mono);font-size:.76rem;color:var(--muted);margin:.4rem 0 .6rem}
+& .lb-ctl output{color:var(--ink);font-size:.95rem;min-width:4.4rem;text-align:right}
+& input[type=range]{width:100%;accent-color:var(--accent)}
+& .lb-play{font:inherit;font-family:var(--mono);font-size:.72rem;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:.3rem .7rem;cursor:pointer}
+& .lb-user{transition:fill .6s}
+& .lb-link{stroke-width:1;opacity:.35;transition:stroke .6s}
+& .lb-border{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+& .lb-zoneA,& .lb-zoneB{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+& .lb-loadbar{transition:transform .7s cubic-bezier(.2,.7,.2,1),fill .5s}
+& .lb-wave{fill:none;stroke-width:1.4;opacity:0;transform-box:fill-box;transform-origin:center;animation:lbWave 3s ease-out infinite}
+@keyframes lbWave{0%{opacity:.7;transform:scale(.2)}100%{opacity:0;transform:scale(1)}}
+& .lb-verdict{font-family:var(--mono);font-size:.78rem;margin:.6rem 0 0;min-height:1.3em}
+& .lb-verdict b{color:var(--accent);font-weight:500}
+/* levers */
+& .lb-lever svg{margin:-.2rem 0 .5rem;max-height:6.5rem}
+& .lb-cov{transform-box:fill-box;transform-origin:center;animation:lbBreathe 4s ease-in-out infinite}
+@keyframes lbBreathe{0%,100%{transform:scale(1)}50%{transform:scale(.72)}}
+& .lb-beam{transform-box:view-box;transform-origin:40px 22px;animation:lbTilt 4s ease-in-out infinite}
+@keyframes lbTilt{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
+& .lb-hoB{animation:lbHo 4s ease-in-out infinite}
+@keyframes lbHo{0%,100%{transform:translateX(0)}50%{transform:translateX(-22px)}}
+/* SON loop */
+& .lb-loopnode rect{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.18)}
+& .lb-loopnode text{font-family:var(--mono);font-size:12px;fill:#f3eee8;text-anchor:middle}
+& .lb-loopnode .s{font-size:10px;fill:#a8a29c}
+& .lb-orbit{fill:none;stroke:rgba(255,255,255,.14);stroke-width:1.5;stroke-dasharray:4 6;animation:lbDash 1.2s linear infinite}
+@keyframes lbDash{to{stroke-dashoffset:-20}}
+/* pipeline */
+& .lb-pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.9rem;position:relative}
+& .lb-pipe .st{position:relative;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:.7rem .65rem;font-size:.8rem;line-height:1.35;z-index:1}
+& .lb-pipe .st b{display:block;font-family:var(--mono);font-size:.64rem;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:.25rem}
+& .lb-pipe .st small{display:block;font-family:var(--mono);font-size:.62rem;color:var(--muted);margin-top:.35rem}
+& .lb-pipe .st:not(:last-child)::after{content:"";position:absolute;top:50%;right:-.9rem;width:.9rem;height:2px;background:repeating-linear-gradient(90deg,var(--accent) 0 4px,transparent 4px 8px);background-size:16px 2px;animation:lbFlow .8s linear infinite}
+@keyframes lbFlow{to{background-position:16px 0}}
+& .lb-pipe .st.fix{border-color:color-mix(in srgb,var(--lb-warn) 55%,transparent)}
+& .lb-pipe .st.fix b{color:var(--lb-warn)}
+@media (max-width:40rem){& .lb-pipe{grid-template-columns:1fr}& .lb-pipe .st:not(:last-child)::after{top:auto;bottom:-.9rem;right:auto;left:1.4rem;width:2px;height:.9rem;background:repeating-linear-gradient(180deg,var(--accent) 0 4px,transparent 4px 8px);background-size:2px 16px;animation:lbFlowV .8s linear infinite}}
+@keyframes lbFlowV{to{background-position:0 16px}}
+& .lb-packet{position:absolute;top:50%;left:0;width:.5rem;height:.5rem;margin-top:-.25rem;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);z-index:2;animation:lbPacket 5s cubic-bezier(.5,0,.5,1) infinite;pointer-events:none}
+@keyframes lbPacket{0%{left:0;opacity:0}6%{opacity:1}94%{opacity:1}100%{left:calc(100% - .5rem);opacity:0}}
+@media (max-width:40rem){& .lb-packet{display:none}}
+/* charts */
+& .lb-axis{font-family:var(--mono);font-size:10px;fill:#a8a29c}
+& .lb-gridl{stroke:rgba(255,255,255,.08)}
+& .lb-line{fill:none;stroke:var(--lb-ok);stroke-width:1.3;stroke-linejoin:round}
+& .lb-trend{fill:none;stroke:var(--lb-hot);stroke-width:2.4;stroke-linecap:round}
+& .lb-draw{transition:stroke-dashoffset 2.6s cubic-bezier(.4,.1,.2,1)}
+& .lb-trend.lb-draw{transition-delay:2.2s;transition-duration:1.2s}
+& .lb-ann{opacity:0;transition:opacity .8s 3.2s}
+& .in .lb-ann{opacity:1}
+& .lb-cross{stroke:rgba(255,255,255,.45);stroke-dasharray:3 3;pointer-events:none}
+& .lb-tip{font-family:var(--mono);font-size:11px;fill:#f3eee8}
+& .lb-tipbg{fill:rgba(13,11,10,.85);stroke:rgba(255,255,255,.2)}
+/* bar race */
+& .lb-race{position:relative;font-family:var(--mono);font-size:.74rem}
+& .lb-row{position:absolute;left:0;right:0;height:1.25rem;display:grid;grid-template-columns:3.2rem 1fr 3rem;gap:.5rem;align-items:center;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+& .lb-row .id{color:var(--muted);text-align:right}
+& .lb-row .tr{height:.8rem;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+& .lb-row .f{height:100%;width:0;border-radius:99px;background:#6b6663;transition:width 1s cubic-bezier(.2,.7,.2,1),background .5s}
+& .lb-row.top .f{background:var(--accent)}
+& .lb-row.c12 .id{color:var(--accent)}
+& .lb-row .v{text-align:right;color:var(--ink)}
+& .lb-strip{display:flex;height:1.6rem;border-radius:8px;overflow:hidden;margin:.6rem 0 .3rem;background:rgba(255,255,255,.05)}
+& .lb-strip span{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.64rem;color:#141212;width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1);white-space:nowrap;overflow:hidden;border-right:1px solid rgba(0,0,0,.35)}
+& .lb-strip .rest{background:#4a4644;color:#ddd}
+& .lb-stripleg{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.66rem;color:var(--muted)}
+/* scatter */
+& .lb-pt{fill:var(--lb-ok);opacity:0;transition:opacity .4s}
+& .lb-pt.on{opacity:.55}
+& .lb-pt.hi{fill:var(--lb-hot)}
+& .lb-over{fill:var(--lb-hot);opacity:0;transition:opacity 1s}
+& .in .lb-over{opacity:.07}
+& .lb-capline{stroke:var(--lb-hot);stroke-width:1.6;stroke-dasharray:5 4}
+/* CIO bars */
+& .lb-cio rect.b{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+& .lb-cio .lv{font-family:var(--mono);font-size:12px;fill:#f3eee8;text-anchor:middle;opacity:0;transition:opacity .5s 1s}
+& .in .lb-cio .lv,& .lb-cio.in .lv{opacity:1}
+/* photo */
+& .lb-shot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.1)}
+& details{margin-top:.8rem;font-size:.82rem}
+& summary{cursor:pointer;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+& .lb-tw{overflow-x:auto}
+& table.lb-t{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:.5rem}
+& .lb-t th{font-family:var(--mono);font-weight:500;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right;padding:.3rem .4rem;border-bottom:1px solid rgba(255,255,255,.3)}
+& .lb-t td{padding:.3rem .4rem;border-bottom:1px solid rgba(255,255,255,.08);text-align:right;font-family:var(--mono)}
+& .lb-refs{font-size:.84rem;line-height:1.5;color:var(--muted);padding-left:1.1rem}
+& .lb-refs li{margin:.4rem 0}
+& .lb-refs a{color:var(--accent)}
+}
+@media (prefers-reduced-motion:reduce){#lte-load-balancing *{animation:none!important;transition:none!important}#lte-load-balancing .lb-reveal,#lte-load-balancing .lb-stagger>*{opacity:1;transform:none}#lte-load-balancing .lb-packet{display:none}}
+
 
 #console .ab-homefig{display:block;margin:.9rem 0 .2rem;font-size:15px}
 #console .ab-homefig .ab-fig{border-radius:12px}
@@ -1542,22 +1700,29 @@ h1{letter-spacing:-.03em}
   <span class="proj-teaser"><b>Outcome</b> Seven of ten calls fit one ICP. A ten-day outbound test with a decision rule set in advance, and an AI skill that lands within one point of my hand scores in 93% of cases.</span></span>
   <span class="proj-min">5 min</span>
 </a></li>
-<li><a class="proj" href="#aerial-base-station">
+<li><a class="proj" href="#lte-load-balancing">
   <span class="proj-no">06</span>
+  <span class="proj-main"><span class="proj-kind">Master's seminar · Mobile communications</span>
+  <span class="proj-title">I built a Grafana dashboard to analyse load balancing between neighbouring LTE cells</span>
+  <span class="proj-teaser"><b>Outcome</b> Unsatisfied users trend from about 30 to 22 per window. One cell carries 14% of them, and above a load of 1.0 they climb steeply. Shifting a border moves the load to the neighbour.</span></span>
+  <span class="proj-min">7 min</span>
+</a></li>
+<li><a class="proj" href="#aerial-base-station">
+  <span class="proj-no">07</span>
   <span class="proj-main"><span class="proj-kind">Master's project · TU Ilmenau (ICS)</span>
   <span class="proj-title">I designed a self-organizing aerial base station: a drone that places a WiFi access point where the users are</span>
   <span class="proj-teaser"><b>Approach</b> The drone lands in a handful of cells, measures the signal of every client and picks the best cell. The mount and the lab radio setup are built, the positioning is a concept without flight results.</span></span>
   <span class="proj-min">8 min</span>
 </a></li>
 <li><a class="proj" href="#simulation">
-  <span class="proj-no">07</span>
+  <span class="proj-no">08</span>
   <span class="proj-main"><span class="proj-kind">Course project · TU Ilmenau · 2021</span>
   <span class="proj-title">I simulated a wafer fab to test whether a new machine pays off, and the data said no</span>
   <span class="proj-teaser"><b>Outcome</b> A discrete-event model of a wafer fab, a warm-up analysis, 64 settings in a full factorial design and a t-test. The new machine adds 0.06 orders in 120 hours, which cannot be told from noise: keep the old one.</span></span>
   <span class="proj-min">6 min</span>
 </a></li>
 <li><a class="proj" href="#callout">
-  <span class="proj-no">08</span>
+  <span class="proj-no">09</span>
   <span class="proj-main"><span class="proj-kind">Own product · AI-first, MCP-first</span>
   <span class="proj-title">I'm building Callout, an MCP connector that lets Claude call you when you drop a habit</span>
   <span class="proj-teaser"><b>Outcome</b> Concept stage. Five hypotheses, an eval set, guardrails and a test design are planned. Nothing is measured yet.</span></span>
@@ -2602,8 +2767,218 @@ h1{letter-spacing:-.03em}
 </div>
 
 </div>
+<nav class="site-next" aria-label="Read next"><span>Next case study</span><a href="#lte-load-balancing">I built a Grafana dashboard to analyse load balancing between neighbouring LTE cells →</a></nav>
+</article>
+<article class="view" id="lte-load-balancing" data-title="I built a Grafana dashboard to analyse load balancing between neighbouring LTE cells">
+<div class="site-crumb"><a href="#cases">← All case studies</a></div>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Case study · Master's seminar · Mobile communications</p>
+  <h1>I built a Grafana dashboard to analyse load balancing between neighbouring LTE cells</h1>
+  <p class="lead">One cell in a 21-cell LTE network is overloaded while its neighbours have room. A self-organizing network function shifts the cell borders to spread the load. I turned the simulation data into a dashboard that shows whether that works, and what it costs the neighbours.</p>
+  <div class="lb-pills"><span>LTE</span><span>Self-organizing networks</span><span>Mobility load balancing</span><span>KPI design</span><span>Grafana</span><span>SQL</span><span>SQLite</span><span>Python</span><span>Literature review</span></div>
+  <div class="meta"><span>7 min read</span><span>Team of three students</span><span>Simulation data from the department</span></div>
+</header>
+
+<dl class="glance">
+  <dt>Question</dt><dd>When one LTE cell is overloaded and its neighbour has room, how do you see whether load balancing actually works?</dd>
+  <dt>Approach</dt><dd>A literature study on mobility load balancing (MLB) and self-organizing networks (SON), then a Grafana dashboard on the simulation data: Python checks and filters the CSV, SQLite serves it, SQL queries drive six panels.</dd>
+  <dt>Result</dt><dd>Unsatisfied users across the network trend from about 30 to 22 per window over the run. One cell carries 14% of them on average and 38% at the peak. Above a load of 1.0 the number of unsatisfied users climbs steeply.</dd>
+  <dt>Lesson</dt><dd>Load balancing does not remove load, it moves it. A useful dashboard shows both sides of every cell border.</dd>
+</dl>
+
+<figure class="lb-reveal">
+  <div class="lb-g lb-g4">
+    <div class="lb-card lb-kpi"><b data-count="21">21</b><span>LTE cells on 7 sites, three sectors each</span></div>
+    <div class="lb-card lb-kpi"><b data-count="360">360</b><span>time windows of simulation data</span></div>
+    <div class="lb-card lb-kpi"><b data-count="14" data-suffix="%">14%</b><span>of all unsatisfied users sit in cell 12</span></div>
+    <div class="lb-card lb-kpi"><b data-count="-26" data-suffix="%">−26%</b><span>unsatisfied users, trend from first to last window</span></div>
+  </div>
+</figure>
+
+<figure class="lb-reveal lb-hexmap" id="lbHex" aria-label="Map of the 21 LTE cells coloured by the average number of unsatisfied users">
+  <p class="fig-no">Fig. 1 · Interactive</p>
+  <p class="fig-title">Where the unsatisfied users are: 21 cells, one hotspot</p>
+  <div class="lb-seg" role="group" aria-label="Choose data"><button type="button" data-m="mean" aria-pressed="true">Mean, all windows</button><button type="button" data-m="w232" aria-pressed="false">Window 232</button></div>
+  <div class="lb-hexwrap">
+    <svg id="lbHexSvg" viewBox="-200 -190 400 380" role="img" aria-labelledby="lbHexT"><title id="lbHexT">Hexagonal grid of seven base station sites with three sectors each, coloured by unsatisfied users</title></svg>
+    <div>
+      <div class="lb-info" id="lbHexInfo" aria-live="polite"></div>
+      <div class="lb-scale"><span>Unsatisfied users per cell</span><i></i><div><span>0</span><span id="lbHexMax">3.84</span></div></div>
+    </div>
+  </div>
+  <figcaption>Hover or tap a cell. The network layout is a hexagonal grid of seven sites with three sectors each, cells 3 to 23. Values are the average number of unsatisfied users (AvgNrUU) per cell from the simulation data. In window 232 cell 12 alone holds 7.8 of about 20 unsatisfied users.</figcaption>
+</figure>
+
+<p class="lb-no">01 / Situation</p>
+<h2>Demand is random, cells are fixed</h2>
+<p>Mobile data use is high, random and changes over the day. Users cluster at a station or a stadium, so some cells run full while the cells next to them idle. Users in a full cell get less than they need: the network counts them as unsatisfied. Fixing that by hand is slow, expensive and error-prone.</p>
+
+<div class="lb-g lb-g3 lb-stagger lb-reveal">
+  <div class="lb-card"><b>Situation</b>High demand for bandwidth. Data use is random, varies over time and is often unbalanced between cells.</div>
+  <div class="lb-card"><b>Problem</b>Manual configuration is costly, slow and error-prone. Unequal cell load hurts the quality of service of active users.</div>
+  <div class="lb-card hot"><b>Opportunity</b>Mobility load balancing changes handover parameters or transmit power. As a SON function, neighbouring base stations exchange load information and adjust themselves.</div>
+</div>
+<p class="lb-sub">Sources: Mishra &amp; Mathur (2014); Zia &amp; Mitschele-Thiel (2013).</p>
+
+<p class="lb-no">02 / Literature</p>
+<h2>Self-organizing networks: simple local rules, no central control</h2>
+<p>A self-organizing network optimises the whole system through simple rules that each base station applies to itself. Nobody configures, runs or repairs the network centrally. The targets are cell capacity and coverage, load balancing, quality of service for users and energy use. Load balancing runs as a loop between neighbours.</p>
+
+<figure class="lb-reveal">
+  <p class="fig-no">Fig. 2</p>
+  <p class="fig-title">The load balancing loop between two neighbouring base stations</p>
+  <svg viewBox="0 0 640 300" role="img" aria-label="A cycle of four steps: measure load, exchange it with the neighbour, adjust the cell individual offset, users hand over, then measure again">
+    <defs><radialGradient id="lbLoopG"><stop offset="0" stop-color="#ff6a3d" stop-opacity=".25"/><stop offset="1" stop-color="#ff6a3d" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="320" cy="150" r="120" fill="url(#lbLoopG)"/>
+    <path id="lbLoopPath" class="lb-orbit" d="M320,40 A110,110 0 1 1 319.9,40 Z"/>
+    <text x="320" y="144" text-anchor="middle" font-family="var(--mono)" font-size="12" fill="#a8a29c">runs</text>
+    <text x="320" y="162" text-anchor="middle" font-family="var(--mono)" font-size="12" fill="#a8a29c">periodically</text>
+    <g class="lb-loopnode"><rect x="245" y="14" width="150" height="50" rx="12"/><text x="320" y="36">1 · Measure load</text><text class="s" x="320" y="53">load of the own cell</text></g>
+    <g class="lb-loopnode"><rect x="425" y="125" width="205" height="50" rx="12"/><text x="527" y="147">2 · Exchange</text><text class="s" x="527" y="164">load report to neighbours (X2)</text></g>
+    <g class="lb-loopnode"><rect x="245" y="236" width="150" height="50" rx="12"/><text x="320" y="258">3 · Adjust CIO</text><text class="s" x="320" y="275">overloaded cell shrinks</text></g>
+    <g class="lb-loopnode"><rect x="10" y="125" width="205" height="50" rx="12"/><text x="112" y="147">4 · Users hand over</text><text class="s" x="112" y="164">cell-edge users move</text></g>
+    <circle r="6" fill="#ff6a3d" style="filter:drop-shadow(0 0 6px #ff6a3d)"><animateMotion dur="6s" repeatCount="indefinite" rotate="auto"><mpath href="#lbLoopPath"/></animateMotion></circle>
+    <circle r="3.5" fill="#7fb0ff"><animateMotion dur="6s" begin="-3s" repeatCount="indefinite"><mpath href="#lbLoopPath"/></animateMotion></circle>
+  </svg>
+  <figcaption>Schematic. No central controller: each base station compares its load with its neighbours' and changes its own handover offsets. The loop repeats, so the network keeps adapting as users move.</figcaption>
+</figure>
+
+<p>Which parameter does the station change? The literature names three levers for coverage-based load balancing in OFDMA networks such as LTE. Load itself can be measured as transmit and received power, interference, throughput in downlink and uplink, blocking or the handover failure rate.</p>
+
+<figure class="lb-reveal">
+  <p class="fig-no">Fig. 3</p>
+  <p class="fig-title">Three levers to move load between cells</p>
+  <div class="lb-g lb-g3 lb-stagger">
+    <div class="lb-card lb-lever"><svg viewBox="0 0 120 90" aria-hidden="true"><circle class="lb-cov" cx="60" cy="48" r="38" fill="#ff6a3d" fill-opacity=".14" stroke="#ff6a3d" stroke-opacity=".6"/><path d="M60 28 L54 62 H66 Z" fill="none" stroke="#f3eee8" stroke-width="2"/><circle cx="60" cy="26" r="3" fill="#f3eee8"/></svg><b>Pilot power</b>Lower the power of a congested cell to shrink it, raise it for a quiet one. Cutting power can weaken indoor coverage.</div>
+    <div class="lb-card lb-lever"><svg viewBox="0 0 120 90" aria-hidden="true"><path class="lb-beam" d="M40 22 L118 40 L118 66 Z" fill="#7fb0ff" fill-opacity=".18" stroke="#7fb0ff" stroke-opacity=".6"/><path d="M40 16 L34 70 H46 Z" fill="none" stroke="#f3eee8" stroke-width="2"/><line x1="0" y1="78" x2="120" y2="78" stroke="rgba(255,255,255,.2)"/></svg><b>Antenna tilt</b>Smart antennas change the size and shape of the cell. Only works where remote electrical tilt (RET) is installed.</div>
+    <div class="lb-card lb-lever hot"><svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="34" cy="46" r="30" fill="#ff6a3d" fill-opacity=".16" stroke="#ff6a3d" stroke-opacity=".6"/><circle cx="86" cy="46" r="30" fill="#7fb0ff" fill-opacity=".14" stroke="#7fb0ff" stroke-opacity=".6"/><g class="lb-hoB"><line x1="70" y1="10" x2="70" y2="82" stroke="#f3eee8" stroke-width="2" stroke-dasharray="4 3"/><circle cx="70" cy="46" r="4" fill="#f3eee8"/></g></svg><b>Handover parameters</b>Shift the handover offset between an overloaded cell and its neighbour. Seen as the most flexible and effective lever: this is mobility load balancing.</div>
+  </div>
+  <figcaption>After Mishra &amp; Mathur (2014). The third lever needs no hardware change and is what the simulation data in this project varies.</figcaption>
+</figure>
+
+<h2>How one offset moves the border</h2>
+<p>A user hands over to a neighbour when the neighbour's signal plus the cell individual offset (CIO) beats the serving cell's signal plus a hysteresis margin. Raise the CIO towards the neighbour, and users at the edge of the busy cell switch earlier. The border moves, the coverage stays. In the lecture setup the CIO moves in steps of 0.5 dB between −3.5 and +3.5 dB. Try it:</p>
+
+<figure class="lb-reveal" id="lbSim">
+  <p class="fig-no">Fig. 4 · Interactive</p>
+  <p class="fig-title">Drag the offset and watch users change cells</p>
+  <div class="lb-ctl"><label for="lbCio">CIO towards cell B</label><input type="range" id="lbCio" min="-3.5" max="3.5" step="0.5" value="0"><output id="lbCioO" for="lbCio">0.0 dB</output></div>
+  <svg id="lbSimSvg" viewBox="0 0 800 330" role="img" aria-label="Two cells side by side with twenty users. Moving the offset shifts the border and changes which cell serves the users near it. Bars below show the load of each cell against its capacity."></svg>
+  <p class="lb-verdict" id="lbVerdict" aria-live="polite"></p>
+  <p style="margin:.4rem 0 0"><button type="button" class="lb-play" id="lbPlay" aria-pressed="true">Pause autoplay</button></p>
+  <figcaption>Schematic with made-up numbers: 20 users, capacity of 10 per cell. Every user above capacity counts as unsatisfied. At +2 dB both cells are at 1.0. Push further and cell B overloads instead: the problem moves, it does not disappear.</figcaption>
+</figure>
+
+<p>To judge whether this works across a whole network, the literature uses a handful of KPIs. They became the panels of the dashboard.</p>
+<div class="lb-g lb-g4 lb-stagger lb-reveal">
+  <div class="lb-card hot"><b>NrUU</b>Number of unsatisfied users. The main quality signal.</div>
+  <div class="lb-card"><b>Load per cell</b>Demand divided by capacity. Above 1.0 the cell is overloaded.</div>
+  <div class="lb-card"><b>System capacity</b>How many users the network serves in total.</div>
+  <div class="lb-card"><b>Hysteresis + CIO</b>The margin and offset that decide when a user hands over.</div>
+</div>
+<p class="lb-sub">KPIs after Lobinger et al. (2011).</p>
+
+<p class="lb-no">03 / Build</p>
+<h2>From a CSV to a dashboard</h2>
+<p>The department provided one file, <code>Load_Balancing_Data.csv</code>. Per time window and cell it holds the load, the load balancing candidates (LBCands), the CIO towards each neighbour and the average number of unsatisfied users. CIO values are non-zero only between neighbouring cells. The first and the last window contained anomalies, so we filtered them out.</p>
+
+<figure class="lb-reveal">
+  <p class="fig-no">Fig. 5</p>
+  <p class="fig-title">The data pipeline and the two workarounds it needed</p>
+  <div class="lb-pipe">
+    <span class="lb-packet" aria-hidden="true"></span>
+    <div class="st"><b>Source</b>Simulation CSV<small>Window, Cell ID, Load, LBCands, CIO, AvgNrUU</small></div>
+    <div class="st"><b>Prepare</b>Python<small>Inspect, drop first and last window</small></div>
+    <div class="st fix"><b>Workaround 1</b>SQLite<small>Grafana reads CSV only via plug-ins</small></div>
+    <div class="st"><b>Query</b>SQL in Grafana<small>One query per panel, one more per trend line</small></div>
+    <div class="st fix"><b>Workaround 2</b>XY charts<small>Windows, not timestamps</small></div>
+  </div>
+  <figcaption>We ran Grafana locally and connected SQLite as the data source. The department planned a MongoDB source for later projects. Because the data has numbered windows instead of real timestamps, Grafana's time-series panels did not fit, so the "time" charts are XY charts. A trend line needs its own query.</figcaption>
+</figure>
+
+<figure class="lb-reveal lb-shot">
+  <p class="fig-no">Fig. 6</p>
+  <p class="fig-title">The finished dashboard</p>
+  <img src="img/lte/grafana-dashboard.jpg" width="1600" height="845" loading="lazy" alt="Grafana dashboard titled Mobility Load Balancing with six panels: network performance over time with a falling trend line, unsatisfied users per cell as a bar chart, a scatter plot of load against unsatisfied users, a donut chart of each cell's share, a bar chart for window 232 and a bar chart of unsatisfied users in cell 3 per CIO value towards cell 13">
+  <figcaption>Three variables at the top filter the panels: window, cell ID and the CIO column. The panels below rebuild the dashboard from its values so you can explore them here.</figcaption>
+</figure>
+
+<p class="lb-no">04 / Findings</p>
+<h2>Unsatisfied users fall by about a quarter over the run</h2>
+<p>The first panel sums the unsatisfied users across all 21 cells per window. The values swing hard from window to window, between about 13 and 50. The trend is clear though: from about 30 at the start to about 22 at the end.</p>
+
+<figure class="lb-reveal" id="lbLine">
+  <p class="fig-no">Fig. 7 · Interactive</p>
+  <p class="fig-title">Unsatisfied users across the network, per time window</p>
+  <svg id="lbLineSvg" viewBox="0 0 800 300" role="img" aria-label="Line chart over 360 windows. Unsatisfied users vary between about 13 and 50. A linear trend falls from about 30 to about 22."></svg>
+  <figcaption>Green: network-wide unsatisfied users per window. Orange: linear trend from the dashboard. Values digitised from the dashboard export, accurate to about ±0.5. Move across the chart to read single windows.</figcaption>
+</figure>
+
+<h2>Five of 21 cells hold half of the problem</h2>
+<p>Averaged over all windows, cell 12 in the centre of the grid has the most unsatisfied users, almost 4 on average. Its sectors 13 and 14 on the same site have the fewest. In a single busy window the picture is even more extreme.</p>
+
+<figure class="lb-reveal" id="lbRace">
+  <p class="fig-no">Fig. 8 · Interactive</p>
+  <p class="fig-title">Unsatisfied users per cell, ranked</p>
+  <div class="lb-seg" role="group" aria-label="Choose data"><button type="button" data-m="mean" aria-pressed="true">Mean, all windows</button><button type="button" data-m="w232" aria-pressed="false">Window 232</button></div>
+  <div class="lb-strip" id="lbStrip" aria-hidden="true"></div>
+  <div class="lb-stripleg"><span id="lbStripTxt"></span><span>share of all unsatisfied users</span></div>
+  <div class="lb-race" id="lbRaceBox" style="margin-top:1rem" role="img" aria-label="Bar chart of unsatisfied users per cell, ranked from highest to lowest"></div>
+  <details><summary>All values as a table</summary><div class="lb-tw"><table class="lb-t" id="lbTbl"></table></div></details>
+  <figcaption>Average number of unsatisfied users (AvgNrUU) per cell. The strip shows the share of the top five cells in orange.</figcaption>
+</figure>
+
+<h2>Above a load of 1.0 the cell runs out of room</h2>
+<p>The scatter plot puts every cell and window on two axes: load and unsatisfied users. Below a load of about 0.8 almost nobody is unsatisfied. Past 1.0, where demand exceeds capacity, the count rises steeply and spreads out. That is the threshold load balancing has to defend.</p>
+
+<figure class="lb-reveal" id="lbSc">
+  <p class="fig-no">Fig. 9</p>
+  <p class="fig-title">Load against unsatisfied users, every cell in every window</p>
+  <svg id="lbScSvg" viewBox="0 0 800 340" role="img" aria-label="Scatter plot. Points stay near zero unsatisfied users up to a load of about 0.8 and rise steeply above a load of 1.0, up to about 23 unsatisfied users. Loads reach about 2.5."></svg>
+  <figcaption>About 500 points digitised from the dashboard screenshot, so positions are approximate and dense areas are thinned out. Shaded: load above 1.0, demand exceeds capacity. Points above 8 unsatisfied users in orange.</figcaption>
+</figure>
+
+<h2>Moving the border moves the problem</h2>
+<p>The last panel asks a direct question: does the offset on one border change the users on the other side? Cell 3 sits next to cell 13. When the CIO between them rises from 0 to +2, the unsatisfied users in cell 3 triple. The offset pushes users over the border, and the receiving cell pays for it.</p>
+
+<figure class="lb-reveal" id="lbCio3">
+  <p class="fig-no">Fig. 10</p>
+  <p class="fig-title">Unsatisfied users in cell 3, by CIO towards cell 13</p>
+  <svg class="lb-cio" id="lbCioSvg" viewBox="0 0 600 260" role="img" aria-label="Bar chart. At CIO minus 2: 0.224. Minus 1: 0.188. Zero: 0.241. Plus 1: 0.391. Plus 2: 0.717."></svg>
+  <figcaption>Average unsatisfied users in cell 3 for each CIO value towards cell 13, from 0.24 at 0 dB to 0.72 at +2 dB. A correlation in simulation data: other offsets change at the same time.</figcaption>
+</figure>
+
+<p class="lb-no">05 / Interpretation</p>
+<h2>What the dashboard says, and what it does not</h2>
+<ul class="lb-list">
+  <li><b>The function seems to work.</b> Network-wide unsatisfied users fall by about a quarter over the run, which fits a SON function that learns where to move its borders.</li>
+  <li><b>Load is concentrated.</b> One central cell holds 14% of unsatisfied users on average and 38% in a busy window. That is where offsets matter most.</li>
+  <li><b>Capacity is a cliff, not a slope.</b> Below 0.8 load little happens, above 1.0 a lot. Balancing pays most just before a cell crosses that line.</li>
+  <li><b>Every offset has a receiver.</b> Cell 3 shows the trade-off: the neighbour that takes users also takes unsatisfied users. The goal is an even spread, not an empty cell.</li>
+</ul>
+
+<div class="lb-g lb-g2">
+  <div class="lb-card"><b>Limitations</b>Simulation data, not a live network. No run without load balancing as a baseline, so the falling trend is consistent with MLB working but does not prove it. Windows have no real timestamps. The cell 3 effect is a correlation. The interactive charts here are digitised from the dashboard export.</div>
+  <div class="lb-card"><b>With more time</b>Run the same scenario with SON on and off and compare. A heatmap of CIO for every neighbour pair. Alerts when a cell crosses a load of 0.9. MongoDB as a live source instead of a static CSV.</div>
+</div>
+
+<p class="lb-no">06 / Takeaway</p>
+<h2>What I took from it as a product person</h2>
+<p>The hard part was not Grafana. It was deciding which question each panel answers. A chart of one cell looks like success, a chart of its neighbour can show the bill. Since then I build KPI views in pairs: the metric I want to improve, and the metric that pays for it.</p>
+
+<h2>Sources</h2>
+<ol class="lb-refs">
+  <li>Lobinger, A., Stefanski, S., Jansen, T. &amp; Balan, I. (2011). Coordinating handover parameter optimization and load balancing in LTE self-optimizing networks. IEEE VTC Spring. <a href="https://doi.org/10.1109/vetecs.2011.5956561" rel="noopener">doi:10.1109/vetecs.2011.5956561</a></li>
+  <li>Mishra, S. &amp; Mathur, N. (2014). Load balancing optimization in LTE/LTE-A cellular networks: a review. <a href="https://arxiv.org/abs/1412.7273" rel="noopener">arXiv:1412.7273</a></li>
+  <li>Zia, N. &amp; Mitschele-Thiel, A. (2013). Self-organized neighborhood mobility load balancing for LTE networks. IFIP Wireless Days. <a href="https://doi.org/10.1109/wd.2013.6686466" rel="noopener">doi:10.1109/wd.2013.6686466</a></li>
+</ol>
+
+</div>
 <nav class="site-next" aria-label="Read next"><span>Next case study</span><a href="#aerial-base-station">I designed a self-organizing aerial base station: a drone that places a WiFi access point where the users are →</a></nav>
 </article>
+
 <article class="view" id="aerial-base-station" data-title="I designed a self-organizing aerial base station: a drone that places a WiFi access point where the users are">
 <div class="site-crumb"><a href="#cases">← All case studies</a></div>
 <!-- shared drone symbol -->
@@ -3281,7 +3656,7 @@ h1{letter-spacing:-.03em}
 
 <footer class="site-foot"><div>Philipp Tschakert · <a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></div></footer>
 
-<script>const SITE={"name": "Philipp Tschakert", "role": "AI Product Manager", "base": "", "tagline": "I design and run products and systems where business requirements meet technology.", "chips": [], "contact": {"email": "kontakt@philipp-tschakert.de", "linkedin": "https://www.linkedin.com/in/philipp-tschakert/", "github": ""}, "education": [{"degree": "M.Sc. Wirtschaftsinformatik", "school": "TU Ilmenau", "note": "Master's thesis: a digital twin for product data after the sale"}, {"degree": "Bachelor's thesis, 2021", "school": "TU Ilmenau", "note": "Bankruptcy prediction with neural networks"}], "projects": [{"id": "aerial-base-station", "kind": "Master's project · TU Ilmenau (ICS)", "title": "I designed a self-organizing aerial base station: a drone that places a WiFi access point where the users are", "question": "Where should a drone-mounted base station hover to serve its users best, when the only thing you know about them is signal strength?", "approach": "A WiFi hotspot on a 3D-printed mount turns the drone into an access point. A 4G link built with srsRAN and a USRP radio connects it to the network in the ICS lab. For positioning the area is split into nine cells: the drone lands in each, measures the signal strength (RSSI) of every client and settles on the best cell, with a commitment delay before it searches again.", "lesson": "Real hardware sets the rules: the drone must be stable while measuring and should be landed to save energy, so the search space is a handful of cells, not free space.", "lootLabel": "ls stack", "loot": ["3D-printed router mount", "WiFi and 4G (srsRAN)", "USRP B210", "RSSI-based positioning"], "cmd": "drone", "teaserLabel": "Approach", "teaser": "The drone lands in a handful of cells, measures the signal strength of the clients and picks the best cell.", "featured": true, "result": "The mount, the drone with the router and the lab radio setup are built. The positioning strategy and a multi-drone sketch are concepts without flight results."}, {"id": "insolvenzprognose", "title": "I trained deep multi-layer perceptrons on Tesla T4 GPUs to improve bankruptcy forecasting", "kind": "Bachelor's thesis · 2021", "question": "Does deep learning predict bankruptcy better than the simpler models a bank runs today?", "approach": "Partial replication of Barboza, Kimura and Altman (2017): 11 ratios, 9 network architectures, 3 benchmark models.", "result": "The best network reaches 87.3% test accuracy. A random forest reaches 89% and trains in minutes.", "lesson": "Run the simple baseline first. Choose the metric from the cost of each error.", "metric": {"label": "Test accuracy", "value": "87.3%"}, "loot": ["Python", "TensorFlow", "scikit-learn", "XGBoost"], "featured": true, "teaserLabel": "Outcome", "teaser": "Nine deep networks reached up to 87% test accuracy. The study showed what really drives results: data preparation and the cost of errors.", "cmd": "bankruptcy"}, {"id": "ame", "kind": "Accenture · Industry X Hackathon", "title": "I built AME, an Account Memory Engine for Accenture client account leads", "question": "How does a client account lead keep the full picture of a client when the knowledge sits in transcripts, emails and notes?", "approach": "AME ingests meeting transcripts, notes, emails and reports into an Account Brain. Agents keep org charts and stakeholder power maps current, and generate sales meeting briefings and next best actions.", "result": "Built in under 24 hours with a cross-functional team and awarded Best Idea.", "lootLabel": "ls outputs", "loot": ["Meeting briefings", "Stakeholder power maps", "Next best actions"], "lesson": "Let agents keep the source-of-truth documents current. People refine instead of maintain.", "featured": true, "teaserLabel": "Outcome", "teaser": "Awarded Best Idea among five multi-agent solutions. Built in under 24 hours.", "cmd": "ame"}, {"id": "accenture-lotus-notes", "article": false, "kind": "Accenture · financial services", "title": "I took over a critical product launch as interim product manager: Lotus Notes migration for 800 institutes", "question": "How do you launch a critical replacement for a legacy system when 800 institutes depend on it?", "approach": "Interim product manager for the launch of the service on the new platform (Banking Workspace). Stakeholder management, steering and commissioning the development team, reporting to the steering committee, working with the business units.", "lesson": "Influencing without authority: the work runs on alignment, not on a reporting line.", "metric": {"label": "Institutes in scope", "value": "800"}, "loot": ["Stakeholder management", "Steering committee", "Dev team steering", "Legacy migration"], "cmd": "launch", "teaserLabel": "Role", "teaser": "Interim product manager for the launch on the new platform. Influencing without authority: the work runs on alignment, not on a reporting line."}, {"id": "digitaler-zwilling", "title": "I built a digital twin that keeps product data flowing after the sale", "kind": "Master's thesis · TU Ilmenau", "question": "How do you design a smart product so that it stays useful to the maker once it is in the customer's home?", "approach": "Design science research: a digital twin that feeds product data back to the maker after the sale, built in four phases and tested on a start-up's indoor garden.", "result": "Phases 1 to 3 run: live monitoring, climate history, plant recognition. Phase 4, adaptive lighting, is a concept.", "lesson": "Start from the use case, then pick the sensor. Build a simulator early.", "metric": {"label": "Phases built", "value": "3 of 4"}, "loot": ["MQTT", "Node-RED", "Raspberry Pi", "Firebase", "FlutterFlow"], "cmd": "twin", "teaserLabel": "Outcome", "teaser": "Sensors, a cloud backend, an app prototype and a remote lab connection. Three of four phases built."}, {"id": "connected-car", "title": "I designed the tax API for a multi-tenant car connectivity platform", "kind": "Project report · 2019 to 2021", "question": "What makes a connectivity platform for carmakers hard, once the technology works?", "approach": "Two years at the edge of business and engineering: UX tests, solution design, reporting, process maps.", "result": "Four areas decide quality: multi-tenancy, cross-border tax, the order-to-activation chain, and billing by traffic type.", "lesson": "Configuration beats custom builds. Design the failure cases first.", "metric": {"label": "Tax systems", "value": "3"}, "loot": ["Power BI", "Solution design", "UX testing"], "cmd": "tax-api", "teaserLabel": "Outcome", "teaser": "One platform for several carmakers, dozens of markets and three tax systems."}, {"id": "lte-load-balancing", "article": false, "kind": "Master's seminar · mobile communications", "title": "I built a Grafana dashboard to analyse load balancing between neighbouring LTE cells", "question": "When one LTE cell is overloaded and its neighbour has room, how do you see whether load balancing actually works?", "approach": "Literature study on mobility load balancing, a self-organizing network function: it shifts coverage between cells through the handover offset (CIO) so that load evens out. Python scripts inspected the simulation data and wrote it to CSV, and a Grafana dashboard visualised it. KPIs: unsatisfied users over time, load across cells, hysteresis, system capacity.", "lootLabel": "ls stack", "loot": ["Python", "Grafana", "CSV data pipeline", "LTE KPIs"], "cmd": "lte", "teaserLabel": "Approach", "teaser": "Python prepares the simulation data. A Grafana dashboard shows load across cells and unsatisfied users over time."}, {"id": "ai-procurement-outbound", "title": "I designed a go-to-market experiment for a B2B AI startup and automated lead qualification", "kind": "Go-to-market · Case study · 2026", "question": "Which single experiment shows an AI-procurement startup the most about its market in two weeks, and how can one person run and evaluate it?", "approach": "Ten customer calls coded on the same fields, one ICP, a ten-day outbound test with a decision rule set in advance, and an AI skill that qualifies leads with a source for every field.", "result": "Seven of ten calls fit one profile. On 30 test companies the skill landed within one point of my blind hand scores in 93% of cases.", "lesson": "A decision rule written before the data matters more than the exact budget or time estimate.", "metric": {"label": "Within one point of hand score", "value": "93%"}, "loot": ["Go-to-market", "ICP", "Outbound", "Lead qualification", "AI evaluation", "CRM"], "cmd": "gtm", "teaserLabel": "Outcome", "teaser": "A ten-day outbound test with a day-10 decision rule, plus an AI skill that automates lead qualification. Client name withheld."}, {"id": "simulation", "kind": "Course project · TU Ilmenau · 2021", "title": "I simulated a wafer fab to test whether a new machine pays off, and the data said no", "question": "Does a new machine raise the output of a wafer fab enough to be worth buying?", "approach": "Discrete-event model in AnyLogic, warm-up analysis over 100 runs, full factorial design with 64 settings and 6,400 runs, two-sample t-test.", "result": "M2 produces 14.07 orders in 120 hours, M1 14.01 (p = 0.55). Not measurably better, so keep M1.", "lesson": "Statistical significance says whether a gain is real. Only the business case says whether it matters.", "lootLabel": "ls stack", "loot": ["AnyLogic", "Discrete-event simulation", "Design of experiments", "Regression", "t-test", "Power BI"], "cmd": "sim", "teaserLabel": "Outcome", "teaser": "The new machine adds 0.06 orders in 120 hours, which cannot be told from noise. Recommendation: keep the old one."}, {"id": "callout", "kind": "Own product · AI-first, MCP-first", "title": "I'm building Callout, an MCP connector that lets Claude call you when you drop a habit", "question": "Claude already sees your calendar. What if it could also call you when you skip a habit?", "approach": "An MCP server lets Claude or any other agent assign a Callout to a habit. A rules layer decides whether a call may happen: consent, quiet hours, weekly limit. An AI voice call then asks what got in the way and offers a new slot. A companion app only enables the call.", "status": "Concept written. Build starts with the MCP server and a companion web app.", "lootLabel": "ls scope", "loot": ["MCP server", "AI voice calls", "Evals", "Guardrails", "Rules layer"], "hypothesis": "Calls create more commitment than push reminders. Tested against a baseline week, with 10 to 12 testers over two weeks.", "evals": "About 30 conversation situations with expected behaviour: excuses, anger, time pressure, opt-out. Every voice variant and version runs against them.", "guardrails": "The rules layer decides whether to call, the model only talks. Agents can request a Callout, not override limits.", "teaserLabel": "Status", "teaser": "Concept stage. Hypotheses, evals and guardrails are defined. Try the rules layer yourself in the case study.", "cmd": "callout"}], "prefix": "M.Sc. "};</script>
+<script>const SITE={"name": "Philipp Tschakert", "role": "AI Product Manager", "base": "", "tagline": "I design and run products and systems where business requirements meet technology.", "chips": [], "contact": {"email": "kontakt@philipp-tschakert.de", "linkedin": "https://www.linkedin.com/in/philipp-tschakert/", "github": ""}, "education": [{"degree": "M.Sc. Wirtschaftsinformatik", "school": "TU Ilmenau", "note": "Master's thesis: a digital twin for product data after the sale"}, {"degree": "Bachelor's thesis, 2021", "school": "TU Ilmenau", "note": "Bankruptcy prediction with neural networks"}], "projects": [{"id": "aerial-base-station", "kind": "Master's project · TU Ilmenau (ICS)", "title": "I designed a self-organizing aerial base station: a drone that places a WiFi access point where the users are", "question": "Where should a drone-mounted base station hover to serve its users best, when the only thing you know about them is signal strength?", "approach": "A WiFi hotspot on a 3D-printed mount turns the drone into an access point. A 4G link built with srsRAN and a USRP radio connects it to the network in the ICS lab. For positioning the area is split into nine cells: the drone lands in each, measures the signal strength (RSSI) of every client and settles on the best cell, with a commitment delay before it searches again.", "lesson": "Real hardware sets the rules: the drone must be stable while measuring and should be landed to save energy, so the search space is a handful of cells, not free space.", "lootLabel": "ls stack", "loot": ["3D-printed router mount", "WiFi and 4G (srsRAN)", "USRP B210", "RSSI-based positioning"], "cmd": "drone", "teaserLabel": "Approach", "teaser": "The drone lands in a handful of cells, measures the signal strength of the clients and picks the best cell.", "featured": true, "result": "The mount, the drone with the router and the lab radio setup are built. The positioning strategy and a multi-drone sketch are concepts without flight results."}, {"id": "insolvenzprognose", "title": "I trained deep multi-layer perceptrons on Tesla T4 GPUs to improve bankruptcy forecasting", "kind": "Bachelor's thesis · 2021", "question": "Does deep learning predict bankruptcy better than the simpler models a bank runs today?", "approach": "Partial replication of Barboza, Kimura and Altman (2017): 11 ratios, 9 network architectures, 3 benchmark models.", "result": "The best network reaches 87.3% test accuracy. A random forest reaches 89% and trains in minutes.", "lesson": "Run the simple baseline first. Choose the metric from the cost of each error.", "metric": {"label": "Test accuracy", "value": "87.3%"}, "loot": ["Python", "TensorFlow", "scikit-learn", "XGBoost"], "featured": true, "teaserLabel": "Outcome", "teaser": "Nine deep networks reached up to 87% test accuracy. The study showed what really drives results: data preparation and the cost of errors.", "cmd": "bankruptcy"}, {"id": "ame", "kind": "Accenture · Industry X Hackathon", "title": "I built AME, an Account Memory Engine for Accenture client account leads", "question": "How does a client account lead keep the full picture of a client when the knowledge sits in transcripts, emails and notes?", "approach": "AME ingests meeting transcripts, notes, emails and reports into an Account Brain. Agents keep org charts and stakeholder power maps current, and generate sales meeting briefings and next best actions.", "result": "Built in under 24 hours with a cross-functional team and awarded Best Idea.", "lootLabel": "ls outputs", "loot": ["Meeting briefings", "Stakeholder power maps", "Next best actions"], "lesson": "Let agents keep the source-of-truth documents current. People refine instead of maintain.", "featured": true, "teaserLabel": "Outcome", "teaser": "Awarded Best Idea among five multi-agent solutions. Built in under 24 hours.", "cmd": "ame"}, {"id": "accenture-lotus-notes", "article": false, "kind": "Accenture · financial services", "title": "I took over a critical product launch as interim product manager: Lotus Notes migration for 800 institutes", "question": "How do you launch a critical replacement for a legacy system when 800 institutes depend on it?", "approach": "Interim product manager for the launch of the service on the new platform (Banking Workspace). Stakeholder management, steering and commissioning the development team, reporting to the steering committee, working with the business units.", "lesson": "Influencing without authority: the work runs on alignment, not on a reporting line.", "metric": {"label": "Institutes in scope", "value": "800"}, "loot": ["Stakeholder management", "Steering committee", "Dev team steering", "Legacy migration"], "cmd": "launch", "teaserLabel": "Role", "teaser": "Interim product manager for the launch on the new platform. Influencing without authority: the work runs on alignment, not on a reporting line."}, {"id": "digitaler-zwilling", "title": "I built a digital twin that keeps product data flowing after the sale", "kind": "Master's thesis · TU Ilmenau", "question": "How do you design a smart product so that it stays useful to the maker once it is in the customer's home?", "approach": "Design science research: a digital twin that feeds product data back to the maker after the sale, built in four phases and tested on a start-up's indoor garden.", "result": "Phases 1 to 3 run: live monitoring, climate history, plant recognition. Phase 4, adaptive lighting, is a concept.", "lesson": "Start from the use case, then pick the sensor. Build a simulator early.", "metric": {"label": "Phases built", "value": "3 of 4"}, "loot": ["MQTT", "Node-RED", "Raspberry Pi", "Firebase", "FlutterFlow"], "cmd": "twin", "teaserLabel": "Outcome", "teaser": "Sensors, a cloud backend, an app prototype and a remote lab connection. Three of four phases built."}, {"id": "connected-car", "title": "I designed the tax API for a multi-tenant car connectivity platform", "kind": "Project report · 2019 to 2021", "question": "What makes a connectivity platform for carmakers hard, once the technology works?", "approach": "Two years at the edge of business and engineering: UX tests, solution design, reporting, process maps.", "result": "Four areas decide quality: multi-tenancy, cross-border tax, the order-to-activation chain, and billing by traffic type.", "lesson": "Configuration beats custom builds. Design the failure cases first.", "metric": {"label": "Tax systems", "value": "3"}, "loot": ["Power BI", "Solution design", "UX testing"], "cmd": "tax-api", "teaserLabel": "Outcome", "teaser": "One platform for several carmakers, dozens of markets and three tax systems."}, {"id": "lte-load-balancing", "kind": "Master's seminar · mobile communications", "title": "I built a Grafana dashboard to analyse load balancing between neighbouring LTE cells", "question": "When one LTE cell is overloaded and its neighbour has room, how do you see whether load balancing actually works?", "approach": "Literature study on mobility load balancing, a self-organizing network function: it shifts coverage between cells through the handover offset (CIO) so that load evens out. Python checked and filtered the simulation data, SQLite served it, and SQL queries drove a Grafana dashboard. KPIs: unsatisfied users over time, load across cells, hysteresis, system capacity.", "result": "Unsatisfied users trend from about 30 to 22 per window. One cell carries 14% of them, and above a load of 1.0 they climb steeply.", "lesson": "Load balancing does not remove load, it moves it. Show both sides of every cell border.", "lootLabel": "ls stack", "loot": ["Python", "Grafana", "CSV data pipeline", "LTE KPIs"], "cmd": "lte", "teaserLabel": "Approach", "teaser": "Python prepares the simulation data. A Grafana dashboard shows load across cells and unsatisfied users over time. Explore the rebuilt charts in the case study."}, {"id": "ai-procurement-outbound", "title": "I designed a go-to-market experiment for a B2B AI startup and automated lead qualification", "kind": "Go-to-market · Case study · 2026", "question": "Which single experiment shows an AI-procurement startup the most about its market in two weeks, and how can one person run and evaluate it?", "approach": "Ten customer calls coded on the same fields, one ICP, a ten-day outbound test with a decision rule set in advance, and an AI skill that qualifies leads with a source for every field.", "result": "Seven of ten calls fit one profile. On 30 test companies the skill landed within one point of my blind hand scores in 93% of cases.", "lesson": "A decision rule written before the data matters more than the exact budget or time estimate.", "metric": {"label": "Within one point of hand score", "value": "93%"}, "loot": ["Go-to-market", "ICP", "Outbound", "Lead qualification", "AI evaluation", "CRM"], "cmd": "gtm", "teaserLabel": "Outcome", "teaser": "A ten-day outbound test with a day-10 decision rule, plus an AI skill that automates lead qualification. Client name withheld."}, {"id": "simulation", "kind": "Course project · TU Ilmenau · 2021", "title": "I simulated a wafer fab to test whether a new machine pays off, and the data said no", "question": "Does a new machine raise the output of a wafer fab enough to be worth buying?", "approach": "Discrete-event model in AnyLogic, warm-up analysis over 100 runs, full factorial design with 64 settings and 6,400 runs, two-sample t-test.", "result": "M2 produces 14.07 orders in 120 hours, M1 14.01 (p = 0.55). Not measurably better, so keep M1.", "lesson": "Statistical significance says whether a gain is real. Only the business case says whether it matters.", "lootLabel": "ls stack", "loot": ["AnyLogic", "Discrete-event simulation", "Design of experiments", "Regression", "t-test", "Power BI"], "cmd": "sim", "teaserLabel": "Outcome", "teaser": "The new machine adds 0.06 orders in 120 hours, which cannot be told from noise. Recommendation: keep the old one."}, {"id": "callout", "kind": "Own product · AI-first, MCP-first", "title": "I'm building Callout, an MCP connector that lets Claude call you when you drop a habit", "question": "Claude already sees your calendar. What if it could also call you when you skip a habit?", "approach": "An MCP server lets Claude or any other agent assign a Callout to a habit. A rules layer decides whether a call may happen: consent, quiet hours, weekly limit. An AI voice call then asks what got in the way and offers a new slot. A companion app only enables the call.", "status": "Concept written. Build starts with the MCP server and a companion web app.", "lootLabel": "ls scope", "loot": ["MCP server", "AI voice calls", "Evals", "Guardrails", "Rules layer"], "hypothesis": "Calls create more commitment than push reminders. Tested against a baseline week, with 10 to 12 testers over two weeks.", "evals": "About 30 conversation situations with expected behaviour: excuses, anger, time pressure, opt-out. Every voice variant and version runs against them.", "guardrails": "The rules layer decides whether to call, the model only talks. Agents can request a Callout, not override limits.", "teaserLabel": "Status", "teaser": "Concept stage. Hypotheses, evals and guardrails are defined. Try the rules layer yourself in the case study.", "cmd": "callout"}], "prefix": "M.Sc. "};</script>
 <script>
 /* Ansichten ueber den Hash: Artikel-ID zeigt den Artikel, alles andere die Startseite. */
 (function(){
@@ -3642,6 +4017,189 @@ setFs(0);
   if(!('IntersectionObserver' in window)){els.forEach(show);return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})},{threshold:.12});
   els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<script>
+/* Case study: LTE load balancing. Figures are built from the dashboard values; no network access. */
+(function(){
+var root=document.getElementById('lte-load-balancing');if(!root)return;
+var NS='http://www.w3.org/2000/svg';
+var REDUCE=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function onSeen(node,fn,th){if(!('IntersectionObserver' in window)){fn();return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();fn()}})},{threshold:th||.2});io.observe(node)}
+function fmt(v){return v>=1?v.toFixed(2):v.toFixed(3).replace(/0$/,'')}
+
+/* reveal + count-up */
+[].forEach.call(root.querySelectorAll('.lb-reveal'),function(f){onSeen(f,function(){f.classList.add('in');
+  [].forEach.call(f.querySelectorAll('[data-count]'),function(b){var t=+b.dataset.count,suf=b.dataset.suffix||'';if(REDUCE)return;var t0=null;
+    function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1400),e=1-Math.pow(1-p,3),v=Math.round(t*e);b.textContent=(v<0?'−'+(-v):v)+suf;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})
+},.12)});
+
+/* data from the dashboard */
+var DATA={
+ mean:{12:3.84,21:2.96,19:2.59,8:2.32,18:2.11,10:1.81,15:1.60,5:1.52,23:1.21,17:1.11,4:1.03,22:1.01,9:0.933,7:0.811,20:0.579,11:0.533,6:0.516,16:0.345,3:0.251,13:0.189,14:0.117},
+ w232:{12:7.80,8:2.95,7:1.45,20:1.32,9:1.03,5:0.967,11:0.850,17:0.767,21:0.750,19:0.667,6:0.433,23:0.317,14:0.250,22:0.200,4:0.133,15:0.133,18:0.133,10:0.117,3:0,13:0,16:0}
+};
+function ranked(m){var d=DATA[m];return Object.keys(d).map(Number).sort(function(a,b){return d[b]-d[a]||a-b})}
+function total(m){var d=DATA[m],s=0;for(var k in d)s+=d[k];return s}
+
+/* colour ramp */
+var STOPS=[[0,[42,34,32]],[.35,[122,42,18]],[.75,[255,106,61]],[1,[255,208,138]]];
+function ramp(t){t=Math.max(0,Math.min(1,t));for(var i=1;i<STOPS.length;i++){if(t<=STOPS[i][0]){var a=STOPS[i-1],b=STOPS[i],u=(t-a[0])/(b[0]-a[0]);return 'rgb('+a[1].map(function(c,j){return Math.round(c+(b[1][j]-c)*u)}).join(',')+')'}}return 'rgb(255,208,138)'}
+
+/* Fig 1: hex map */
+(function(){
+  var fig=document.getElementById('lbHex'),svg=document.getElementById('lbHexSvg'),info=document.getElementById('lbHexInfo'),maxL=document.getElementById('lbHexMax');
+  var R=62,H=Math.sqrt(3)*R;
+  var SITES=[[0,0,[12,13,14]],[0,-H,[21,22,23]],[-1.5*R,-H/2,[18,19,20]],[1.5*R,-H/2,[15,16,17]],[-1.5*R,H/2,[9,10,11]],[0,H,[3,4,5]],[1.5*R,H/2,[6,7,8]]];
+  function v(cx,cy,a){a=a*Math.PI/180;return [cx+R*Math.cos(a),cy-R*Math.sin(a)]}
+  function poly(pts){return pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')}
+  var secs={},mode='mean',sel=12,order=0,gSec=el('g',{},svg),gSite=el('g',{},svg),gLab=el('g',{},svg);
+  SITES.forEach(function(s){var cx=s[0],cy=s[1],c=[cx,cy],bm=[cx,cy+H/2];
+    var shapes=[[c,v(cx,cy,0),v(cx,cy,60),v(cx,cy,120),v(cx,cy,180)],[c,v(cx,cy,180),v(cx,cy,240),bm],[c,bm,v(cx,cy,300),v(cx,cy,0)]];
+    var cents=[[cx,cy-R*.48],[cx-R*.42,cy+R*.3],[cx+R*.42,cy+R*.3]];
+    s[2].forEach(function(id,i){var p=el('polygon',{points:poly(shapes[i]),'class':'lb-sec',tabindex:'0',role:'button','aria-label':'Cell '+id},gSec);
+      p.style.transitionDelay=(REDUCE?0:(Math.hypot(cx,cy)/R)*.12+i*.04)+'s';
+      p.addEventListener('mouseenter',function(){pick(id)});p.addEventListener('focus',function(){pick(id)});p.addEventListener('click',function(){pick(id)});
+      secs[id]=p;var t=el('text',{x:cents[i][0],y:cents[i][1],'class':'lb-hexlab'},gLab);t.textContent=id});
+    el('polygon',{points:poly([0,60,120,180,240,300].map(function(a){return v(cx,cy,a)})),'class':'lb-site'},gSite)});
+  el('circle',{cx:0,cy:-R*.45,r:22,'class':'lb-pulse'},svg);el('circle',{cx:0,cy:-R*.45,r:22,'class':'lb-pulse b'},svg);
+  function paint(){var d=DATA[mode],mx=Math.max.apply(null,Object.keys(d).map(function(k){return d[k]}));
+    for(var id in secs)secs[id].style.fill=ramp(d[id]/mx);maxL.textContent=fmt(mx);pick(sel)}
+  function pick(id){sel=id;var d=DATA[mode],r=ranked(mode),rk=r.indexOf(id)+1,sh=d[id]/total(mode)*100;
+    for(var k in secs)secs[k].classList.toggle('sel',+k===id);
+    info.innerHTML='<span class="cell">Cell '+id+' · rank '+rk+' of 21</span><span class="big">'+fmt(d[id])+'</span>unsatisfied users '+(mode==='mean'?'on average':'in window 232')+', '+sh.toFixed(1)+'% of the network total.'}
+  [].forEach.call(fig.querySelectorAll('.lb-seg button'),function(b){b.addEventListener('click',function(){mode=b.dataset.m;[].forEach.call(fig.querySelectorAll('.lb-seg button'),function(x){x.setAttribute('aria-pressed',x===b)});paint()})});
+  paint();
+})();
+
+/* Fig 4: CIO simulator (schematic) */
+(function(){
+  var svg=document.getElementById('lbSimSvg'),rng=document.getElementById('lbCio'),out=document.getElementById('lbCioO'),verd=document.getElementById('lbVerdict'),play=document.getElementById('lbPlay');
+  var CAP=10,AX=200,BX=600,TY=150;
+  var XS=[60,95,120,150,175,205,230,255,288,312,325,332,352,372,445,500,545,595,650,715];
+  var s=7;function rnd(){s=(s*9301+49297)%233280;return s/233280}
+  var users=XS.map(function(x){return {x:x,y:52+rnd()*180}});
+  var defs=el('defs',{},svg);
+  ['A','B'].forEach(function(k){var g=el('radialGradient',{id:'lbZ'+k,cx:k==='A'?'.3':'.7',cy:'.5',r:'.8'},defs);el('stop',{offset:'0','stop-color':k==='A'?'#ff6a3d':'#7fb0ff','stop-opacity':'.22'},g);el('stop',{offset:'1','stop-color':k==='A'?'#ff6a3d':'#7fb0ff','stop-opacity':'.02'},g)});
+  var zA=el('rect',{x:20,y:30,width:380,height:225,rx:16,fill:'url(#lbZA)','class':'lb-zoneA',style:'transform-origin:20px 0'},svg);
+  var zB=el('rect',{x:400,y:30,width:380,height:225,rx:16,fill:'url(#lbZB)','class':'lb-zoneB',style:'transform-origin:780px 0'},svg);
+  [[AX,'#ff6a3d','Cell A'],[BX,'#7fb0ff','Cell B']].forEach(function(t,i){
+    el('circle',{cx:t[0],cy:TY-48,r:40,stroke:t[1],'class':'lb-wave',style:'animation-delay:'+(i*1.5)+'s'},svg);
+    el('path',{d:'M'+t[0]+' '+(TY-60)+' l-9 46 h18 z',fill:'none',stroke:'#f3eee8','stroke-width':2},svg);
+    el('circle',{cx:t[0],cy:TY-62,r:4,fill:t[1]},svg);
+    var lb=el('text',{x:t[0],y:22,'text-anchor':'middle','font-family':'var(--mono)','font-size':12,fill:t[1]},svg);lb.textContent=t[2]});
+  var bd=el('g',{'class':'lb-border'},svg);el('line',{x1:400,y1:30,x2:400,y2:255,stroke:'#f3eee8','stroke-width':1.5,'stroke-dasharray':'5 4'},bd);
+  var bt=el('text',{x:400,y:46,'text-anchor':'middle','font-family':'var(--mono)','font-size':11,fill:'#f3eee8'},bd);bt.textContent='handover border';
+  var gl=el('g',{},svg),gu=el('g',{},svg);
+  users.forEach(function(u){u.l=el('line',{x1:u.x,y1:u.y,x2:AX,y2:TY-62,'class':'lb-link'},gl);u.c=el('circle',{cx:u.x,cy:u.y,r:6.5,'class':'lb-user',stroke:'#0d0b0a','stroke-width':1.5},gu)});
+  function bar(y,label){var t=el('text',{x:20,y:y+12,'font-family':'var(--mono)','font-size':13,fill:'#a8a29c'},svg);t.textContent=label;
+    el('rect',{x:110,y:y,width:600,height:14,rx:7,fill:'rgba(255,255,255,.06)'},svg);var f=el('rect',{x:110,y:y,width:600,height:14,rx:7,'class':'lb-loadbar',style:'transform-origin:110px 0;transform:scaleX(0)'},svg);
+    var v=el('text',{x:790,y:y+12,'text-anchor':'end','font-family':'var(--mono)','font-size':13,fill:'#f3eee8'},svg);return [f,v]}
+  var bA=bar(282,'Load A'),bB=bar(308,'Load B');
+  el('line',{x1:410,y1:276,x2:410,y2:328,stroke:'#f3eee8','stroke-width':1,'stroke-dasharray':'3 3'},svg);
+  var cl=el('text',{x:410,y:274,'text-anchor':'middle','font-family':'var(--mono)','font-size':9,fill:'#a8a29c'},svg);cl.textContent='capacity 1.0';
+  function tween(u,to){var fr=u.tx==null?to:u.tx;u.tx=to;if(REDUCE||fr===to){u.l.setAttribute('x2',to);return}var t0=null;(function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/650),e=1-Math.pow(1-p,3);u.l.setAttribute('x2',fr+(to-fr)*e);if(p<1&&u.tx===to)requestAnimationFrame(f)})(performance.now())}
+  function set(cio){var bx=400-40*cio,nA=0,nB=0;
+    bd.style.transform='translateX('+(bx-400)+'px)';zA.style.transform='scaleX('+((bx-20)/380)+')';zB.style.transform='scaleX('+((780-bx)/380)+')';
+    users.forEach(function(u){var a=u.x<bx;if(a)nA++;else nB++;u.c.style.fill=a?'#ff6a3d':'#7fb0ff';u.l.style.stroke=a?'#ff6a3d':'#7fb0ff';tween(u,a?AX:BX)});
+    [[bA,nA],[bB,nB]].forEach(function(p){var ld=p[1]/CAP;p[0][0].style.transform='scaleX('+Math.min(1,ld/2)+')';p[0][0].style.fill=ld>1?'#ff6a3d':'#7fd8a6';p[0][1].textContent=ld.toFixed(1)});
+    out.value=out.textContent=(cio>0?'+':'')+cio.toFixed(1)+' dB';
+    var uu=Math.max(0,nA-CAP)+Math.max(0,nB-CAP);
+    verd.innerHTML='A serves '+nA+', B serves '+nB+' · <b>'+uu+' unsatisfied</b>'+(uu===0?' · balanced':nB>CAP?' · now B is overloaded':'')}
+  var seq=[0,0.5,1,1.5,2,2,2.5,3,3.5,3,2,1,0,-1,-2,-1],ix=0,timer=null,auto=!REDUCE;
+  function start(){if(timer||!auto)return;timer=setInterval(function(){ix=(ix+1)%seq.length;rng.value=seq[ix];set(seq[ix])},1500)}
+  function stop(){clearInterval(timer);timer=null}
+  function setAuto(a){auto=a;play.setAttribute('aria-pressed',a);play.textContent=a?'Pause autoplay':'Play autoplay';a?start():stop()}
+  rng.addEventListener('input',function(){setAuto(false);set(+rng.value)});
+  play.addEventListener('click',function(){setAuto(!auto)});
+  if(REDUCE)setAuto(false);
+  set(0);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){es[0].isIntersecting?start():stop()},{threshold:.35}).observe(svg);
+})();
+
+/* Fig 7: line chart */
+(function(){
+  var svg=document.getElementById('lbLineSvg');
+  var S='25.6,21.6,24.9,38.1,34.5,21.2,35.2,28.1,27,36.7,30.2,32.3,40.5,30.7,31.5,37.2,31.2,26.8,45.5,36.7,28.8,33.5,33.8,35,32.1,33.2,34.6,36,47.8,29.3,25,37.2,28.9,31.1,33.4,28.3,33.4,34.4,36.7,24.2,31.3,34.9,24.8,30,20.4,25.8,34.3,24.1,33.5,27.1,25.6,33.9,36.3,28.1,27.3,24.8,28.4,27.4,37.4,27.6,30.1,29.3,26.2,42.6,37.6,29.2,28.3,33.1,27.5,39.4,35.1,33.5,30.5,33.6,16,20.8,21.3,22.3,29.2,28.6,30,28.6,34.7,22.3,25.4,32.1,28.9,27.7,49.5,28.3,30.3,36.8,25.2,29.8,36.9,30.9,22.8,22.2,26.7,34.6,36.9,28.8,31.9,40.7,26.2,24.2,37.2,27.2,41.1,37.6,25.4,41.8,40.4,31.7,21,31.1,35.9,34.4,40.5,34.2,36,32.9,29.4,36.3,25,22.1,26.8,30.9,22.7,30.4,28.3,19.1,28.8,32.3,23.3,24.8,29,22,42.6,26.5,24.5,24.2,23.9,24.5,25.1,25.5,29.2,29.2,28,25.8,26.8,24.2,21.6,34.3,37.4,28.7,29.2,24.2,27.9,34.1,36.8,33.1,32.8,29.6,28.1,23.4,27.1,28,31.9,32.1,22.7,27.8,31.9,34.4,31.9,26.3,22.4,33.1,34.8,21.2,23.8,34.7,24.8,23.2,28.3,31.5,23.9,23.5,26.3,25.6,28.2,28.4,28.5,31,22.8,23.3,27.3,31.7,34,27.7,21.8,21.8,29.4,26.1,26.1,26.1,27.6,29.2,30.9,27.7,19.4,19.7,20.9,33.7,35.4,26.5,26.4,29.6,26.7,21.8,22.5,23.4,29.6,30.4,29,23.9,22.3,24.3,26.1,24.5,21,20,22,23.4,20,18.9,21.2,22.1,23.7,25.4,25.9,24.4,23.1,21.3,28.8,26.7,20.4,21.5,23,23.7,25.8,19.9,20.1,30.7,29.9,27.1,24.6,27.1,25.2,19.5,14.5,18.3,26.7,27.5,25,25.9,26.7,30.6,30.2,27.1,22,19.8,22,25.3,24.8,20.5,20.6,20.2,27.1,34,29.6,22.5,21.1,26.7,23.3,17,18.5,21.8,27.7,28.5,29.4,24.2,22.4,26.7,26.2,26.7,28.6,23,26,27.7,19.1,24.4,27.5,23.9,26.4,21.1,18.7,23.4,28,28.3,22.3,21.2,20.4,27.5,27.5,27.6,27.8,32.5,27.6,29.6,27.5,23,18.5,24.9,24.3,21.1,20.1,25,33.3,24.5,18.2,20.6,25.9,29.2,27.9,22.3,18.4,27.9,25.6,27.7,27.6,23.8,20.5,21.8,23,26.4,24.4,22.3,18.1,25.2,27.9,19.8,15.7,20.3,21.8,20.2,25.4,26.7,25.8'.split(',').map(Number);
+  var L=50,Rt=785,T=15,B=265,Y0=10,Y1=50;
+  function X(i){return L+(i+1)/360*(Rt-L)}function Y(v){return B-(v-Y0)/(Y1-Y0)*(B-T)}
+  for(var y=10;y<=50;y+=10){el('line',{x1:L,x2:Rt,y1:Y(y),y2:Y(y),'class':'lb-gridl'},svg);var t=el('text',{x:L-8,y:Y(y)+3,'text-anchor':'end','class':'lb-axis'},svg);t.textContent=y}
+  for(var w=0;w<=360;w+=60){var t2=el('text',{x:X(w-1),y:B+18,'text-anchor':'middle','class':'lb-axis'},svg);t2.textContent=w}
+  var xl=el('text',{x:(L+Rt)/2,y:B+33,'text-anchor':'middle','class':'lb-axis'},svg);xl.textContent='time window';
+  var defs=el('defs',{},svg),g=el('linearGradient',{id:'lbArea',x1:0,y1:0,x2:0,y2:1},defs);el('stop',{offset:0,'stop-color':'#7fd8a6','stop-opacity':.22},g);el('stop',{offset:1,'stop-color':'#7fd8a6','stop-opacity':0},g);
+  var d=S.map(function(v,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)}).join('');
+  var area=el('path',{d:d+'L'+X(S.length-1)+' '+B+'L'+X(0)+' '+B+'Z',fill:'url(#lbArea)',opacity:0,style:'transition:opacity 1.2s 1.6s'},svg);
+  var line=el('path',{d:d,'class':'lb-line lb-draw'},svg);
+  var tr=el('line',{x1:X(0),y1:Y(29.96),x2:X(358),y2:Y(22.08),'class':'lb-trend lb-draw'},svg);
+  var a=el('g',{'class':'lb-ann'},svg);
+  el('circle',{cx:X(0),cy:Y(29.96),r:4,fill:'#ff6a3d'},a);el('circle',{cx:X(358),cy:Y(22.08),r:4,fill:'#ff6a3d'},a);
+  var at=el('text',{x:X(250),y:Y(46),'font-family':'var(--mono)','font-size':12,fill:'#ff6a3d'},a);at.textContent='trend 30 → 22  (−26%)';
+  var len=line.getTotalLength?line.getTotalLength():3000,tl=tr.getTotalLength?tr.getTotalLength():800;
+  line.style.strokeDasharray=len;tr.style.strokeDasharray=tl;
+  if(REDUCE){line.style.strokeDashoffset=0;tr.style.strokeDashoffset=0;area.setAttribute('opacity',1)}
+  else{line.style.strokeDashoffset=len;tr.style.strokeDashoffset=tl;onSeen(svg,function(){requestAnimationFrame(function(){line.style.strokeDashoffset=0;tr.style.strokeDashoffset=0;area.setAttribute('opacity',1)})},.3)}
+  var cross=el('line',{y1:T,y2:B,'class':'lb-cross',opacity:0},svg),dot=el('circle',{r:4,fill:'#7fd8a6',opacity:0},svg),tg=el('g',{opacity:0},svg),tb=el('rect',{width:132,height:22,rx:6,'class':'lb-tipbg'},tg),tt=el('text',{x:8,y:15,'class':'lb-tip'},tg);
+  function move(ev){var r=svg.getBoundingClientRect(),cx=(ev.clientX-r.left)/r.width*800,i=Math.round((cx-L)/(Rt-L)*360)-1;i=Math.max(0,Math.min(S.length-1,i));
+    var x=X(i),y=Y(S[i]);cross.setAttribute('x1',x);cross.setAttribute('x2',x);dot.setAttribute('cx',x);dot.setAttribute('cy',y);
+    tt.textContent='window '+(i+1)+' · '+S[i].toFixed(1);tg.setAttribute('transform','translate('+Math.min(x+8,Rt-132)+','+Math.max(T,y-30)+')');[cross,dot,tg].forEach(function(e){e.setAttribute('opacity',1)})}
+  svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);
+  svg.addEventListener('pointerleave',function(){[cross,dot,tg].forEach(function(e){e.setAttribute('opacity',0)})});
+})();
+
+/* Fig 8: bar race + share strip + table */
+(function(){
+  var fig=document.getElementById('lbRace'),box=document.getElementById('lbRaceBox'),strip=document.getElementById('lbStrip'),stt=document.getElementById('lbStripTxt'),tbl=document.getElementById('lbTbl');
+  var RH=22,rows={},mode='mean',seen=false;box.style.height=(21*RH)+'px';
+  Object.keys(DATA.mean).forEach(function(id){var r=document.createElement('div');r.className='lb-row'+(+id===12?' c12':'');r.innerHTML='<span class="id">Cell '+id+'</span><div class="tr"><div class="f"></div></div><span class="v"></span>';box.appendChild(r);rows[id]=r});
+  var cols=['#ff6a3d','#ff8a5c','#ffa77c','#ffc39c','#ffdcbc'],segs=[];
+  for(var i=0;i<6;i++){var sp=document.createElement('span');if(i===5)sp.className='rest';else sp.style.background=cols[i];strip.appendChild(sp);segs.push(sp)}
+  function paint(){var d=DATA[mode],r=ranked(mode),mx=d[r[0]],tot=total(mode);
+    r.forEach(function(id,k){var row=rows[id];row.style.transform='translateY('+(k*RH)+'px)';row.classList.toggle('top',k<5);row.querySelector('.f').style.width=seen?(d[id]/mx*100)+'%':'0';row.querySelector('.v').textContent=fmt(d[id])});
+    var top=0;r.slice(0,5).forEach(function(id,k){var p=d[id]/tot*100;top+=p;segs[k].style.width=seen?p+'%':'0';segs[k].textContent=p>6?id:''});
+    segs[5].style.width=seen?(100-top)+'%':'0';segs[5].textContent='16 others';
+    stt.textContent='Top 5 cells: '+Math.round(top)+'%';
+    tbl.innerHTML='<tr><th style="text-align:left">Cell</th><th>Mean</th><th>Window 232</th></tr>'+ranked('mean').map(function(id){return '<tr><td style="text-align:left">'+id+'</td><td>'+fmt(DATA.mean[id])+'</td><td>'+fmt(DATA.w232[id])+'</td></tr>'}).join('')}
+  [].forEach.call(fig.querySelectorAll('.lb-seg button'),function(b){b.addEventListener('click',function(){mode=b.dataset.m;[].forEach.call(fig.querySelectorAll('.lb-seg button'),function(x){x.setAttribute('aria-pressed',x===b)});paint()})});
+  paint();onSeen(box,function(){seen=true;paint()},.15);
+})();
+
+/* Fig 9: scatter */
+(function(){
+  var svg=document.getElementById('lbScSvg');
+  var P='0.21,0.2;0.24,0.1;0.27,0.1;0.28,0.3;0.3,0.1;0.36,0.2;0.36,0.3;0.4,0.2;0.42,0.2;0.47,0.4;0.48,0.8;0.51,0.1;0.52,0.4;0.54,0.2;0.54,0.3;0.57,0.8;0.57,0.2;0.57,0.5;0.6,0.2;0.6,0.3;0.61,0.7;0.63,0.1;0.63,0.9;0.64,0.5;0.65,0.9;0.66,0.2;0.66,1.2;0.68,1.2;0.7,0.2;0.71,0.8;0.73,0.6;0.74,1;0.75,1.4;0.75,1.9;0.78,0.2;0.78,0.5;0.78,1.4;0.81,0.8;0.82,0.3;0.83,2.1;0.84,1.2;0.84,1.9;0.85,0.9;0.85,2.5;0.86,1.9;0.86,3.8;0.87,0.5;0.87,2.5;0.88,0.2;0.88,1.2;0.89,3.5;0.9,0.2;0.9,2.2;0.9,0.4;0.9,0.9;0.91,1.3;0.91,1.9;0.91,2.5;0.91,3.2;0.92,1.8;0.93,2.8;0.93,2.2;0.93,3;0.94,3.7;0.94,0.8;0.94,1.3;0.95,1.3;0.96,2.3;0.96,1.8;0.97,0.5;0.97,3.1;0.97,3.6;0.97,4.5;0.98,2.1;0.98,2.6;0.98,0.5;0.99,5.5;0.99,1.9;0.99,8.2;0.99,3.6;0.99,8.4;1,4.5;1,1.4;1,3.3;1.01,1;1.01,1.8;1.01,4.5;1.01,8.2;1.02,0.4;1.02,2.8;1.02,3.2;1.02,4.1;1.02,5.1;1.02,7.2;1.02,6.1;1.03,2.2;1.03,3.4;1.03,6.9;1.04,0.6;1.04,2.2;1.04,3.5;1.04,5.6;1.04,7.1;1.04,8.1;1.05,0.9;1.05,1.7;1.05,6.7;1.06,0.2;1.06,4.4;1.06,4.9;1.07,2.5;1.07,3.7;1.07,3.9;1.07,4.4;1.07,5.8;1.07,7.3;1.07,0.5;1.08,1.1;1.08,2.3;1.08,6.5;1.08,1.9;1.08,3.3;1.09,4.9;1.09,6.9;1.09,7.7;1.1,0.6;1.1,5.6;1.1,4;1.11,1.4;1.11,0.8;1.11,2.5;1.11,8.6;1.11,9;1.12,7.3;1.12,9.4;1.12,1.9;1.12,3.2;1.12,6.1;1.12,7.6;1.12,9.9;1.12,10.2;1.13,0.9;1.13,2;1.13,6.1;1.13,10.2;1.13,1.4;1.13,3.2;1.14,8.6;1.14,9;1.14,9.9;1.14,2.7;1.14,9.5;1.14,8.2;1.15,10.9;1.15,11.2;1.15,3.8;1.15,4.1;1.16,9.1;1.17,2.7;1.17,9.5;1.17,11.2;1.17,9.9;1.17,10.9;1.17,8.2;1.17,1.7;1.17,7.2;1.17,10.3;1.17,8.5;1.17,3.1;1.18,2.3;1.18,4.4;1.19,1.4;1.19,3.5;1.19,9.6;1.19,10.8;1.2,8.2;1.2,4.1;1.2,10.3;1.2,2.4;1.2,3.2;1.2,8.5;1.2,9.9;1.2,11.2;1.21,0.8;1.21,11.7;1.21,1.8;1.21,4.4;1.21,5.6;1.21,12;1.22,2.2;1.22,8.5;1.22,11.3;1.22,12;1.23,1.4;1.23,4.4;1.23,11.7;1.23,1.7;1.23,3.9;1.23,9.6;1.23,9.9;1.24,2.7;1.24,3.1;1.24,5.8;1.24,8.2;1.24,10.7;1.25,0.9;1.25,2.9;1.25,3.8;1.25,4.1;1.25,5.6;1.25,6.8;1.25,9.6;1.25,9.8;1.25,8.4;1.25,10.5;1.26,2.3;1.26,14;1.26,10.8;1.26,5;1.26,8.2;1.26,12.6;1.26,18.9;1.27,1.8;1.27,12.3;1.27,18.6;1.27,5.7;1.27,7;1.28,18.6;1.28,18.9;1.28,1.4;1.29,2;1.29,3.1;1.29,4;1.29,2.4;1.29,2.5;1.29,4.4;1.29,5.7;1.29,13.5;1.29,5.5;1.29,13.8;1.31,1;1.31,2.2;1.31,6.2;1.31,13.6;1.32,1.8;1.32,2.6;1.32,4;1.32,5;1.32,3.1;1.33,10.8;1.33,1.5;1.33,6.7;1.33,10.5;1.33,15;1.33,15.1;1.33,15.9;1.33,16.1;1.34,3.6;1.34,6.1;1.34,10.5;1.34,10.8;1.35,14.9;1.35,15.8;1.35,15.2;1.35,16.1;1.35,1.9;1.35,2.9;1.35,6.6;1.35,2.4;1.36,3.1;1.36,4.6;1.36,4.8;1.36,5.5;1.36,13.7;1.38,13.9;1.38,14.9;1.38,13.6;1.38,15.2;1.38,3.5;1.38,5.8;1.38,6.4;1.38,4.9;1.38,19.3;1.38,1.7;1.38,2.7;1.38,3.1;1.38,16.7;1.38,16.9;1.38,19;1.39,4.1;1.39,4.4;1.39,22.9;1.4,2;1.4,19.1;1.4,19.2;1.4,6.3;1.4,22.6;1.41,1.4;1.41,4.7;1.41,5.8;1.41,22.9;1.41,16.1;1.42,2.2;1.42,3.5;1.42,5;1.42,3.2;1.42,15.9;1.43,2.9;1.43,6.5;1.43,7.2;1.43,15.9;1.43,16.1;1.44,3.2;1.44,5.4;1.44,2.3;1.44,6.9;1.44,4.4;1.44,3.5;1.44,5.8;1.44,8.1;1.45,1.9;1.45,4.8;1.45,7.7;1.46,2.5;1.46,5.1;1.46,7.9;1.47,5.5;1.47,6.3;1.47,1.7;1.47,2.2;1.47,3.7;1.47,5.7;1.48,0.1;1.48,0.3;1.49,6.2;1.5,2.6;1.5,3.4;1.5,5.3;1.5,5.8;1.51,5;1.51,8;1.52,2.3;1.52,3;1.52,3.7;1.52,5.4;1.52,7.4;1.53,4;1.53,5.9;1.53,8.1;1.53,9;1.54,2.8;1.54,6.5;1.54,7.8;1.54,8.7;1.55,4.6;1.55,7;1.56,4.9;1.56,6.4;1.56,3.6;1.56,8.9;1.56,3.2;1.56,7.7;1.56,8.2;1.56,8.5;1.58,3.3;1.58,6.4;1.58,8.6;1.58,2.7;1.58,7.5;1.59,9;1.59,5.1;1.59,5.2;1.59,9.4;1.6,4.2;1.6,4.5;1.6,5.8;1.62,6.8;1.62,2.7;1.62,3.8;1.62,5.2;1.62,5.8;1.62,6.4;1.62,9.4;1.62,9;1.62,10;1.62,10.2;1.63,4.7;1.63,7.3;1.63,8.6;1.64,7.1;1.65,9.7;1.65,9;1.65,8.6;1.65,8.1;1.65,2.9;1.65,4;1.65,4.8;1.65,6.2;1.65,9.4;1.66,5.4;1.66,4.7;1.67,5;1.67,3.5;1.68,6.1;1.68,8.5;1.68,8.8;1.69,7.2;1.69,4.5;1.69,7.6;1.69,8.3;1.7,2.3;1.7,6.2;1.7,7.5;1.71,8.6;1.71,2.9;1.71,4.6;1.71,5.6;1.71,8.2;1.71,8.9;1.72,5.9;1.73,0.3;1.73,3.8;1.73,5.2;1.74,8.2;1.74,8.6;1.74,4.1;1.74,6.3;1.74,8.9;1.76,5;1.76,6.8;1.76,8.9;1.76,8.2;1.77,8.6;1.77,4.5;1.77,3.7;1.77,6.2;1.77,7.1;1.77,5.8;1.78,4;1.79,3.3;1.79,3.6;1.79,8.4;1.79,8.2;1.79,4.5;1.8,5.9;1.8,6.1;1.81,10;1.81,5.1;1.81,5.2;1.82,5.5;1.82,6;1.82,4.5;1.83,10.2;1.83,4;1.83,9.9;1.84,4.9;1.85,4.9;1.86,5.5;1.86,6.6;1.87,8.2;1.87,8.4;1.88,6;1.88,8.4;1.88,8.2;1.88,6.3;1.91,7.2;1.92,3.6;1.92,8.9;1.93,8.6;1.93,2.6;1.93,4.6;1.93,4.9;1.93,5.4;1.94,2.5;1.94,4.7;1.94,8.3;1.94,8.9;1.95,8.6;1.95,4.8;1.95,5.9;1.96,5.6;1.97,6.6;1.98,5.1;1.98,8.1;1.99,8.7;1.99,8.9;2.01,6.4;2.01,8.9;2.01,5.5;2.01,5.8;2.01,7;2.01,8.6;2.01,8.2;2.01,4.3;2.01,6.8;2.02,4;2.03,8.2;2.03,8.6;2.03,8.9;2.04,9.8;2.04,9.6;2.05,4.2;2.05,4.4;2.06,9.7;2.07,4.5;2.07,4.1;2.08,6.5;2.08,6.8;2.08,9.5;2.09,6.8;2.09,9.7;2.1,9.4;2.13,8.1;2.13,7.8;2.14,7.3;2.14,10.3;2.14,10.6;2.15,10.3;2.15,10.6;2.16,7.2;2.16,7.5;2.22,7.7;2.23,7.4;2.23,6.8;2.24,7.7;2.25,7.1;2.25,6.8;2.26,8.6;2.26,8.8;2.27,8.8;2.28,8.6;2.35,10.8;2.36,11.1;2.37,10.8;2.37,9.9;2.38,9.6;2.39,9.8;2.5,9.6;2.5,9.8;2.51,9.6;2.51,9.8'.split(';').map(function(s){var a=s.split(',');return [+a[0],+a[1]]});
+  var L=50,Rt=785,T=12,B=300,XM=2.8,YM=25;
+  function X(v){return L+v/XM*(Rt-L)}function Y(v){return B-v/YM*(B-T)}
+  el('rect',{x:X(1),y:T,width:Rt-X(1),height:B-T,'class':'lb-over'},svg);
+  for(var y=0;y<=25;y+=5){el('line',{x1:L,x2:Rt,y1:Y(y),y2:Y(y),'class':'lb-gridl'},svg);var t=el('text',{x:L-8,y:Y(y)+3,'text-anchor':'end','class':'lb-axis'},svg);t.textContent=y}
+  for(var x=0;x<=2.8;x+=.4){var t2=el('text',{x:X(x),y:B+16,'text-anchor':'middle','class':'lb-axis'},svg);t2.textContent=x.toFixed(1)}
+  var xl=el('text',{x:(L+Rt)/2,y:B+32,'text-anchor':'middle','class':'lb-axis'},svg);xl.textContent='load (demand / capacity)';
+  var yl=el('text',{x:14,y:(T+B)/2,'text-anchor':'middle','class':'lb-axis',transform:'rotate(-90 14 '+((T+B)/2)+')'},svg);yl.textContent='unsatisfied users';
+  var g=el('g',{},svg),pts=P.map(function(p){return el('circle',{cx:X(p[0]).toFixed(1),cy:Y(p[1]).toFixed(1),r:2.4,'class':'lb-pt'+(p[1]>8?' hi':'')},g)});
+  el('line',{x1:X(1),x2:X(1),y1:T,y2:B,'class':'lb-capline'},svg);
+  var ct=el('text',{x:X(1)+6,y:T+12,'font-family':'var(--mono)','font-size':11,fill:'#ff6a3d'},svg);ct.textContent='load 1.0: demand exceeds capacity';
+  function showAll(){pts.forEach(function(c){c.classList.add('on')})}
+  if(REDUCE){showAll();return}
+  onSeen(svg,function(){var n=pts.length,i=0,per=Math.ceil(n/60);(function step(){for(var k=0;k<per&&i<n;k++,i++)pts[i].classList.add('on');if(i<n)requestAnimationFrame(step)})()},.3);
+})();
+
+/* Fig 10: CIO bars for cell 3 */
+(function(){
+  var svg=document.getElementById('lbCioSvg'),fig=document.getElementById('lbCio3');
+  var V=[[-2,.224],[-1,.188],[0,.241],[1,.391],[2,.717]],L=40,B=215,T=20,W=100,M=.8;
+  function Y(v){return B-v/M*(B-T)}
+  for(var y=0;y<=.8;y+=.2){el('line',{x1:L,x2:590,y1:Y(y),y2:Y(y),'class':'lb-gridl'},svg);var t=el('text',{x:L-6,y:Y(y)+3,'text-anchor':'end','class':'lb-axis'},svg);t.textContent=y.toFixed(1)}
+  var defs=el('defs',{},svg),gr=el('linearGradient',{id:'lbCioG',x1:0,y1:0,x2:0,y2:1},defs);el('stop',{offset:0,'stop-color':'#ffb27a'},gr);el('stop',{offset:1,'stop-color':'#c2410c'},gr);
+  var bars=V.map(function(p,i){var x=L+15+i*(W+8);var r=el('rect',{x:x,y:Y(p[1]),width:W,height:B-Y(p[1]),rx:6,'class':'b',fill:p[0]===0?'#6b6663':'url(#lbCioG)',style:'transform-origin:0 '+B+'px;transform:scaleY(0)'},svg);r.style.transitionDelay=(i*.12)+'s';
+    var lv=el('text',{x:x+W/2,y:Y(p[1])-8,'class':'lv'},svg);lv.textContent=p[1].toFixed(3);
+    var xt=el('text',{x:x+W/2,y:B+18,'text-anchor':'middle','class':'lb-axis'},svg);xt.textContent=(p[0]>0?'+':'')+p[0]+' dB';return r});
+  var ar=el('g',{'class':'lb-ann'},svg);ar.style.transitionDelay='1.4s';
+  el('path',{d:'M'+(L+15+2*(W+8)+W/2)+' '+(Y(.241)-26)+' Q '+(L+15+3*(W+8)+W/2)+' '+(Y(.75))+' '+(L+15+4*(W+8)+10)+' '+(Y(.717)+6),fill:'none',stroke:'#ff6a3d','stroke-width':1.6,'stroke-dasharray':'4 3'},ar);
+  var tx=el('text',{x:L+15+3*(W+8)-20,y:Y(.62),'font-family':'var(--mono)','font-size':12,fill:'#ff6a3d','text-anchor':'middle'},ar);tx.textContent='×3';
+  var xl=el('text',{x:315,y:B+36,'text-anchor':'middle','class':'lb-axis'},svg);xl.textContent='CIO between cell 3 and cell 13';
+  function grow(){bars.forEach(function(r){r.style.transform='scaleY(1)'});fig.classList.add('in')}
+  if(REDUCE)grow();else onSeen(svg,function(){requestAnimationFrame(grow)},.3);
+})();
 })();
 </script>
 <script>
