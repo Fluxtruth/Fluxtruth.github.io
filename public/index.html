@@ -1301,15 +1301,52 @@ h1{letter-spacing:-.03em}
 #simulation .sm-dash{stroke-dasharray:5 6;animation:sm-dash 1.6s linear infinite}
 @keyframes sm-dash{to{stroke-dashoffset:-22}}
 
-/* stations */
-#simulation .sm-stations{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-#simulation .sm-stations li{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035);padding:11px 12px;font-size:13.5px;line-height:1.4;opacity:.35;transform:translateY(6px);transition:opacity .5s,transform .5s,border-color .5s}
-#simulation .sm-stations li.in{opacity:1;transform:none}
-#simulation .sm-stations li b{display:block;font-size:15px;margin-bottom:2px}
-#simulation .sm-stations li small{display:block;font:12px var(--mono);color:var(--accent);margin-bottom:5px}
-#simulation .sm-stations li.sm-shared{border-color:rgba(255,106,61,.5)}
-@media(max-width:760px){#simulation .sm-stations{grid-template-columns:1fr 1fr}}
-
+/* process steps, one small animation each */
+#simulation .sm-line{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:700px){#simulation .sm-line{grid-template-columns:1fr 1fr}}
+#simulation .sm-s{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);padding:10px 12px 13px;font-size:13.5px;line-height:1.45;position:relative;animation:sm-seq 9s infinite;animation-delay:calc(var(--i)*1.5s - 9s)}
+@keyframes sm-seq{0%,15%{border-color:rgba(255,106,61,.6);box-shadow:0 0 34px -12px rgba(255,77,26,.75)}19%,100%{border-color:rgba(255,255,255,.1);box-shadow:none}}
+#simulation .sm-s>svg{display:block;width:100%;height:auto;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.05),rgba(0,0,0,.25));border-radius:11px;margin-bottom:9px}
+#simulation .sm-s small{display:block;font:12px var(--mono);color:var(--accent);margin-bottom:2px}
+#simulation .sm-s b{display:block;font-size:15px;margin-bottom:3px}
+#simulation .sm-s p{margin:0;color:#d8d1c9}
+#simulation .sm-floor{stroke:rgba(255,255,255,.12)}
+#simulation .sm-mini{font:600 11px var(--mono);fill:#a8a29c}
+#simulation .sm-badge{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:600 11px var(--mono);letter-spacing:.04em;color:#ffd9cc;border:1px solid rgba(255,106,61,.4);border-radius:99px;padding:3px 9px}
+#simulation .sm-badge i{width:7px;height:7px;border-radius:50%;background:var(--good)}
+#simulation .sm-worker{color:#cfe0ff;border-color:rgba(127,176,255,.45)}
+#simulation .sm-worker i{background:var(--blue)}
+#simulation [data-m]>svg,#simulation [data-m] .sm-badge i{animation:sm-share 8s infinite}
+#simulation [data-m="b"]>svg,#simulation [data-m="b"] .sm-badge i{animation-delay:-4s}
+@keyframes sm-share{0%,46%{opacity:1}50%,96%{opacity:.28}}
+#simulation .sm-s svg *{transform-box:view-box}
+#simulation .sm-a-blade{animation:sm-blade 2.4s ease-in infinite}
+@keyframes sm-blade{0%{transform:translateY(0);opacity:1}55%{transform:translateY(48px);opacity:1}62%,100%{transform:translateY(48px);opacity:0}}
+#simulation .sm-a-slice{animation:sm-slice 2.4s ease-out infinite}
+@keyframes sm-slice{0%,55%{transform:translateX(0);opacity:0}62%{opacity:1}100%{transform:translateX(46px);opacity:.15}}
+#simulation .sm-a-spin{transform-origin:100px 60px;animation:sm-rot 4s linear infinite}
+#simulation .sm-a-spinslow{transform-origin:100px 60px;animation:sm-rot 12s linear infinite reverse}
+#simulation .sm-a-orbit{transform-origin:100px 60px;animation:sm-rot 3s linear infinite}
+@keyframes sm-rot{to{transform:rotate(360deg)}}
+#simulation .sm-a-dip{animation:sm-dip 4s ease-in-out infinite}
+@keyframes sm-dip{0%,12%{transform:translateY(0)}38%,74%{transform:translateY(32px)}100%{transform:translateY(0)}}
+#simulation .sm-a-wave{animation:sm-wave 2.2s linear infinite}
+@keyframes sm-wave{to{transform:translateX(-40px)}}
+#simulation .sm-a-bub{animation:sm-bub 2s ease-in infinite}
+@keyframes sm-bub{0%{transform:translateY(0);opacity:0}20%{opacity:.85}100%{transform:translateY(-42px);opacity:0}}
+#simulation .sm-a-shine{animation:sm-shine 2.8s ease-in-out infinite}
+@keyframes sm-shine{0%{transform:translateX(-50px)}60%,100%{transform:translateX(150px)}}
+#simulation .sm-a-tw{transform-box:fill-box;transform-origin:center;animation:sm-tw 1.8s ease-in-out infinite}
+@keyframes sm-tw{0%,100%{transform:scale(.2);opacity:0}50%{transform:scale(1);opacity:1}}
+#simulation .sm-a-belt{animation:sm-belt 1.4s linear infinite}
+@keyframes sm-belt{to{transform:translateX(32px)}}
+#simulation .sm-a-beam{animation:sm-beam 1.4s ease-in-out infinite}
+@keyframes sm-beam{50%{opacity:.25}}
+#simulation .sm-a-rej{animation:sm-rej 4.2s ease-in infinite}
+@keyframes sm-rej{0%,58%{opacity:0;transform:translate(0,0)}62%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(16px,36px)}}
+#simulation .sm-a-drop{animation:sm-drop 2.4s ease-in infinite}
+@keyframes sm-drop{0%{transform:translateY(0);opacity:0}15%{opacity:1}70%{transform:translateY(54px);opacity:1}78%,100%{transform:translateY(56px);opacity:0}}
+@media (prefers-reduced-motion:reduce){#simulation .sm-s,#simulation .sm-s *,#simulation [data-m]>svg{animation:none!important}#simulation .sm-a-slice,#simulation .sm-a-rej,#simulation .sm-a-drop:not(:first-child){opacity:0}}
 /* heatmap */
 #simulation .sm-heat{display:grid;grid-template-columns:5.6rem repeat(4,1fr);gap:5px;font:12.5px var(--mono)}
 #simulation .sm-heat .sm-h{color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;padding:2px}
@@ -1325,7 +1362,7 @@ h1{letter-spacing:-.03em}
 #simulation .sm-coef svg{height:26px}
 @media(max-width:560px){#simulation .sm-coef{grid-template-columns:1fr 4.2rem}#simulation .sm-coef svg{grid-column:1/-1;order:3}}
 
-@media (prefers-reduced-motion:reduce){#simulation .sm-pulse,#simulation .sm-dash{animation:none}#simulation .sm-stations li{opacity:1;transform:none;transition:none}#simulation .sm-heat .sm-c{transition:none}}
+@media (prefers-reduced-motion:reduce){#simulation .sm-pulse,#simulation .sm-dash{animation:none}#simulation .sm-heat .sm-c{transition:none}}
 </style>
 </head>
 <body>
@@ -3064,17 +3101,97 @@ h1{letter-spacing:-.03em}
 
   <h2><span class="sm-n">02 · THE MODEL</span>Seven stations, one shared machine, one worker</h2>
   <p>I built the process in AnyLogic as a discrete-event model. Each order is one silicon block. It is cut into 50 wafers, which travel in carriers of five through lapping, a chemical bath, polishing and a final test, and are packed in lots of 50.</p>
-  <ul class="sm-stations" id="sm-stations">
-    <li><small>01 · cutting</small><b>One block at a time</b>120 minutes per block, then split into 50 wafers.</li>
-    <li class="sm-shared"><small>02 · lapping</small><b>Shared machine</b>10 minutes per carrier, plus a 9–11 minute setup whenever the machine switches over.</li>
-    <li><small>03 · chemical bath</small><b>Batch of 20</b>20 minutes, up to 20 carriers at once.</li>
-    <li class="sm-shared"><small>04 · polishing</small><b>Same machine</b>10 minutes plus setup. Hold gates decide which step gets the machine.</li>
-    <li><small>05 · testing</small><b>1% fail</b>10 minutes per carrier. Every 50 failed wafers trigger one extra order.</li>
-    <li><small>06 · packing</small><b>Lots of 50</b>55–65 minutes, done by the same worker who does the setups.</li>
-    <li><small>Assumptions</small><b>Kept simple</b>Unlimited buffers, transport at 10 m/s, transfer times included in the next step.</li>
-    <li><small>Shortcut</small><b>Faster warm-up</b>One artificial order at the start fills the line sooner.</li>
-  </ul>
-  <p style="margin-top:16px">The hard part of the model was not any single station. It was the coupling: lapping and polishing take turns on one machine, every switch costs a setup, and the setup needs the same worker that packing needs. That is where the queues come from.</p>
+  <figure>
+    <div class="sm-fig">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+        <linearGradient id="sm-si" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb2d8"/><stop offset=".5" stop-color="#e2e6f4"/><stop offset="1" stop-color="#8d86c9"/></linearGradient>
+        <linearGradient id="sm-ingot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3cbe0"/><stop offset=".45" stop-color="#7d88a6"/><stop offset="1" stop-color="#3a3f52"/></linearGradient>
+        <linearGradient id="sm-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <clipPath id="sm-tankclip"><rect x="42" y="52" width="116" height="52" rx="5"/></clipPath>
+        <clipPath id="sm-polclip"><circle cx="100" cy="60" r="40"/></clipPath>
+        <clipPath id="sm-beltclip"><rect x="10" y="56" width="180" height="30"/></clipPath>
+      </defs></svg>
+      <ol class="sm-line">
+        <li class="sm-s" style="--i:0">
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <line x1="10" y1="104" x2="190" y2="104" class="sm-floor"/>
+            <rect x="18" y="38" width="80" height="48" rx="6" fill="url(#sm-ingot)"/>
+            <ellipse cx="98" cy="62" rx="7" ry="24" fill="#cdd5ea"/>
+            <ellipse class="sm-a-slice" cx="108" cy="62" rx="3" ry="24" fill="url(#sm-si)"/>
+            <g fill="url(#sm-si)"><ellipse cx="160" cy="62" rx="3" ry="24"/><ellipse cx="167" cy="62" rx="3" ry="24"/><ellipse cx="174" cy="62" rx="3" ry="24"/><ellipse cx="181" cy="62" rx="3" ry="24"/></g>
+            <g class="sm-a-blade"><rect x="102" y="16" width="3" height="22" rx="1.5" fill="#ff6a3d"/><circle cx="103.5" cy="38" r="3.5" fill="#ffc2a8"/></g>
+            <text x="170" y="100" text-anchor="middle" class="sm-mini">×50</text>
+          </svg>
+          <small>01 · cutting</small><b>A block becomes 50 wafers</b>
+          <p>A saw cuts one silicon block at a time: 120 minutes per block.</p>
+        </li>
+        <li class="sm-s" style="--i:1" data-m="a">
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <g class="sm-a-spinslow"><circle cx="100" cy="60" r="48" fill="#221c1a" stroke="rgba(255,255,255,.18)"/><circle cx="100" cy="60" r="38" fill="none" stroke="rgba(255,255,255,.07)"/><circle cx="100" cy="60" r="18" fill="none" stroke="rgba(255,255,255,.07)"/><line x1="100" y1="13" x2="100" y2="24" stroke="rgba(255,255,255,.35)" stroke-width="2"/></g>
+            <g class="sm-a-spin" fill="url(#sm-si)"><circle cx="100" cy="32" r="9"/><circle cx="126.6" cy="51.3" r="9"/><circle cx="116.5" cy="82.7" r="9"/><circle cx="83.5" cy="82.7" r="9"/><circle cx="73.4" cy="51.3" r="9"/></g>
+            <circle cx="100" cy="60" r="5" fill="#ff6a3d"/>
+          </svg>
+          <small>02 · lapping</small><b>Flat on both sides</b>
+          <p>Five wafers per carrier, 10 minutes, plus a 9–11 minute setup whenever the machine switches.</p>
+          <span class="sm-badge"><i></i>shared machine</span>
+        </li>
+        <li class="sm-s" style="--i:2">
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <g class="sm-a-dip"><line x1="100" y1="2" x2="100" y2="38" stroke="#a8a29c" stroke-width="1.5"/><rect x="80" y="36" width="40" height="4" rx="2" fill="#a8a29c"/><g fill="url(#sm-si)"><rect x="84" y="40" width="3" height="22" rx="1.5"/><rect x="91" y="40" width="3" height="22" rx="1.5"/><rect x="98" y="40" width="3" height="22" rx="1.5"/><rect x="105" y="40" width="3" height="22" rx="1.5"/><rect x="112" y="40" width="3" height="22" rx="1.5"/></g></g>
+            <g clip-path="url(#sm-tankclip)">
+              <g class="sm-a-wave"><path d="M0,68 q10,-5 20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 V110 H0Z" fill="rgba(127,176,255,.3)"/></g>
+              <circle class="sm-a-bub" cx="60" cy="102" r="2.5" fill="#7fb0ff"/><circle class="sm-a-bub" cx="76" cy="102" r="1.8" fill="#7fb0ff" style="animation-delay:-.7s"/><circle class="sm-a-bub" cx="128" cy="102" r="2.2" fill="#7fb0ff" style="animation-delay:-1.3s"/><circle class="sm-a-bub" cx="144" cy="102" r="1.6" fill="#7fb0ff" style="animation-delay:-.35s"/>
+            </g>
+            <rect x="40" y="50" width="120" height="56" rx="6" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/>
+            <text x="156" y="44" text-anchor="end" class="sm-mini">×20</text>
+          </svg>
+          <small>03 · chemical bath</small><b>Twenty carriers at once</b>
+          <p>The carriers are dipped for 20 minutes. The only step that works in big batches.</p>
+        </li>
+        <li class="sm-s" style="--i:3" data-m="b">
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <circle cx="100" cy="60" r="40" fill="url(#sm-si)"/>
+            <g clip-path="url(#sm-polclip)"><polygon class="sm-a-shine" points="44,10 64,10 44,110 24,110" fill="url(#sm-shine)"/></g>
+            <g class="sm-a-orbit"><circle cx="118" cy="60" r="16" fill="rgba(20,16,15,.55)" stroke="rgba(255,255,255,.4)"/><circle cx="118" cy="60" r="3" fill="#ff6a3d"/></g>
+            <path class="sm-a-tw" d="M152 22 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#fff"/>
+            <path class="sm-a-tw" style="animation-delay:-.6s" d="M50 90 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5z" fill="#fff"/>
+            <path class="sm-a-tw" style="animation-delay:-1.2s" d="M158 92 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5z" fill="#fff"/>
+          </svg>
+          <small>04 · polishing</small><b>Mirror finish</b>
+          <p>The same machine as lapping, 10 minutes plus setup. Hold gates decide which step gets it.</p>
+          <span class="sm-badge"><i></i>shared machine</span>
+        </li>
+        <li class="sm-s" style="--i:4">
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <rect x="10" y="80" width="180" height="8" rx="4" fill="#2a2422"/>
+            <g clip-path="url(#sm-beltclip)"><g class="sm-a-belt" fill="url(#sm-si)"><circle cx="-6" cy="70" r="9"/><circle cx="26" cy="70" r="9"/><circle cx="58" cy="70" r="9"/><circle cx="90" cy="70" r="9"/><circle cx="122" cy="70" r="9"/><circle cx="154" cy="70" r="9"/><circle cx="186" cy="70" r="9"/></g></g>
+            <polygon class="sm-a-beam" points="96,28 104,28 116,62 84,62" fill="rgba(125,220,154,.28)"/>
+            <rect x="86" y="14" width="28" height="15" rx="4" fill="#2a2422" stroke="rgba(255,255,255,.25)"/>
+            <circle cx="100" cy="21.5" r="2.5" fill="#7ddc9a" class="sm-a-beam"/>
+            <circle class="sm-a-rej" cx="130" cy="70" r="9" fill="#ff4d4d"/>
+            <text x="186" y="112" text-anchor="end" class="sm-mini" fill="#ff8a8a">1% out</text>
+          </svg>
+          <small>05 · testing</small><b>One in a hundred fails</b>
+          <p>10 minutes per carrier. Every 50 failed wafers trigger one extra order.</p>
+        </li>
+        <li class="sm-s" style="--i:5">
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <ellipse class="sm-a-drop" cx="100" cy="18" rx="22" ry="4.5" fill="url(#sm-si)"/>
+            <ellipse class="sm-a-drop" style="animation-delay:-.8s" cx="100" cy="18" rx="22" ry="4.5" fill="url(#sm-si)"/>
+            <ellipse class="sm-a-drop" style="animation-delay:-1.6s" cx="100" cy="18" rx="22" ry="4.5" fill="url(#sm-si)"/>
+            <path d="M66,62 L52,48 M134,62 L148,48" stroke="#c8865f" stroke-width="3" stroke-linecap="round"/>
+            <rect x="66" y="62" width="68" height="42" rx="4" fill="#3a2a20" stroke="#c8865f" stroke-width="1.5"/>
+            <text x="100" y="88" text-anchor="middle" class="sm-mini" fill="#ffd2b8">50 wafers</text>
+          </svg>
+          <small>06 · packing</small><b>Lots of fifty</b>
+          <p>55–65 minutes, done by the same worker who does all the setups.</p>
+          <span class="sm-badge sm-worker"><i></i>same worker</span>
+        </li>
+      </ol>
+    </div>
+    <figcaption><span class="sm-tag">Animation</span>The six steps of the line. Lapping and polishing take turns on one machine: while one runs, the other waits. Kept simple in the model: unlimited buffers, transport at 10 m/s, and one artificial order at the start to shorten the warm-up.</figcaption>
+  </figure>
+  <p>The hard part of the model was not any single station. It was the coupling: lapping and polishing take turns on one machine, every switch costs a setup, and the setup needs the same worker that packing needs. That is where the queues come from.</p>
 
   <h2><span class="sm-n">03 · WHEN TO START COUNTING</span>The first 875 hours are not the factory</h2>
   <p>A simulated factory starts empty. For the first weeks of model time the output is too low, simply because nothing has reached the end of the line yet. If you measure from hour zero, you measure the start-up, not the factory. So the first question is: when does the system settle?</p>
@@ -3816,14 +3933,6 @@ else{
     clock+=25;if(clock>995){clock=0;run=run%100+1;$('sm-run').textContent=run}
     $('sm-clock').textContent=clock},180);
 }
-
-/* stations reveal */
-(function(){
-  var items=[].slice.call($('sm-stations').children);
-  function show(){items.forEach(function(li,i){setTimeout(function(){li.classList.add('in')},REDUCED?0:i*110)})}
-  if(REDUCED||!('IntersectionObserver' in window)){show();return}
-  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){show();io.disconnect()}},{threshold:.2});io.observe($('sm-stations'));
-})();
 
 /* Fig: warm-up. Values read off the original chart (100 runs, every 25 h). */
 (function(){
