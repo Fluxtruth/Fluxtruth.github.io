@@ -232,6 +232,54 @@ dialog#contact p{margin:0;color:var(--muted);font-size:.95rem}
 dialog#contact ul{list-style:none;margin:1rem 0 1.3rem;padding:0;display:grid;gap:.5rem}
 dialog#contact a{color:var(--ink);text-decoration-color:var(--orange);text-underline-offset:.2em}
 
+/* Lenses: one view per kind of role, a stage with the hero animation and a playlist of previews */
+.tabs .lens-all{margin-left:auto}
+.tabs button span{color:var(--orange);margin-left:.35em}
+.lens-note{font-size:.95rem;line-height:1.45;color:var(--muted);max-width:38rem;margin:0 0 1.1rem !important}
+.lens-note b{font-family:var(--mono);font-weight:500;font-size:.76rem;color:var(--ink);margin-right:.5em}
+.stage .kind{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.ctx{display:inline-flex;align-items:center;gap:.4em;font-family:var(--mono);font-size:.7rem;padding:.18rem .55rem;border-radius:100px;border:1px solid rgba(255,255,255,.12);color:var(--ink)}
+.ctx i{width:.45rem;height:.45rem;border-radius:50%;background:var(--orange)}
+.ctx.study i{background:#8ab4ff}.ctx.own i{background:#9be29b}
+.pvstage{display:block;margin:.9rem 0 .2rem;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));overflow:hidden}
+.pvstage svg{display:block;width:100%;max-width:40rem;height:auto;margin:0 auto}
+.plist{margin-top:1.8rem !important;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.08)}
+.cards{list-style:none;margin:.8rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.7rem}
+.card{display:flex;flex-direction:column;gap:.45rem;width:100%;height:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;padding:.5rem .5rem .7rem;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);transition:border-color .2s,background .2s,transform .2s}
+.card:hover{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.05);transform:translateY(-2px)}
+.card[aria-current="true"]{border-color:var(--orange);background:rgba(255,77,26,.07)}
+.card .thumb{border-radius:9px;background:rgba(0,0,0,.28);overflow:hidden}
+.card .thumb svg{display:block;width:100%;height:auto}
+.card .thumb .pv{opacity:.75;transition:opacity .2s}
+.card:hover .thumb .pv,.card[aria-current="true"] .thumb .pv{opacity:1}
+.card code{font-family:var(--mono);font-size:.74rem;color:var(--orange);background:none;padding:0 .1rem}
+.card .ct{font-size:.84rem;line-height:1.3;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding:0 .1rem}
+.card:hover .ct{color:var(--ink)}
+.card .ctx{align-self:flex-start;margin-left:.1rem;font-size:.64rem}
+@media (pointer:fine){.card:not(:hover):not([aria-current="true"]) .pv *{animation-play-state:paused}}
+@media (max-width:40rem){.tabs .lens-all{margin-left:0}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Preview animations: plain SVG, CSS only, paused for reduced motion */
+.pv text{font-family:var(--mono);font-size:9px;fill:#a8a29c}
+.pv .t-ink{fill:#f3eee8}.pv .t-o{fill:#ff6a3d}.pv .t-b{fill:#8ab4ff}
+.pv .ln{stroke:rgba(255,255,255,.14);stroke-width:1;fill:none}
+.pv .bx{fill:rgba(255,255,255,.04);stroke:rgba(255,255,255,.18);stroke-width:1}
+.pv .mv{animation:pv-move 2.4s linear infinite both}
+.pv .pl{animation:pv-pulse 2.4s ease-in-out infinite both}
+.pv .on{animation:pv-on 7s ease infinite both}
+.pv .rg{transform-box:fill-box;transform-origin:center;animation:pv-ring 2s ease-out infinite both}
+.pv .gx{transform-box:fill-box;transform-origin:left center;animation:pv-gx 3.2s ease-in-out infinite alternate both}
+.pv .bob{animation:pv-bob 3s ease-in-out infinite}
+.pv .hop{animation:pv-hop 9s ease-in-out infinite}
+@keyframes pv-move{0%{transform:translate(0,0);opacity:0}12%,85%{opacity:1}100%{transform:translate(var(--dx,0),var(--dy,0));opacity:0}}
+@keyframes pv-pulse{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes pv-on{0%,6%{opacity:0}14%,86%{opacity:1}96%,100%{opacity:0}}
+@keyframes pv-ring{from{transform:scale(.5);opacity:.9}to{transform:scale(1.7);opacity:0}}
+@keyframes pv-gx{from{transform:scaleX(var(--a,.2))}to{transform:scaleX(var(--b,1))}}
+@keyframes pv-bob{50%{transform:translateY(-4px)}}
+@keyframes pv-hop{0%,26%{transform:translateX(-80px)}34%,60%{transform:translateX(0)}68%,92%{transform:translateX(80px)}100%{transform:translateX(-80px)}}
+@media (prefers-reduced-motion:reduce){.pv *{animation:none !important}.pv .on{opacity:1}}
+
 @keyframes blink{50%{opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}}
 @media (max-width:40rem){
@@ -4845,33 +4893,142 @@ else{const t0=performance.now();const tick=t=>{const ph=((t-t0)%6000)/6000;leds.
   else (function tick(i){ typed.textContent=word.slice(0,i); if(i<word.length) setTimeout(function(){tick(i+1)},90); else hero.classList.add('in'); })(0);
   if(reduce) hero.classList.add('in');
 
-  /* Console */
+  /* Console: lenses (one view per kind of role), a stage and a playlist of animated previews.
+     Deep links: #for-ai, #for-product, #for-gtm, #for-systems, #for-all */
   var tabs=$('#tabs'), out=$('#out');
-  tabs.innerHTML=feat.map(function(q){return '<button type="button" data-c="'+esc(q.cmd)+'">'+esc(q.cmd)+'</button>'}).join('')+
-    '<button type="button" data-c="ls" class="more">more work <span>'+rest.length+'</span></button>';
-  function mark(c){ [].forEach.call(tabs.children,function(b){b.setAttribute('aria-pressed',b.dataset.c===c)}); }
-  function paint(html){ out.innerHTML=html; out.classList.remove('swap'); void out.offsetWidth; out.classList.add('swap'); }
-  function project(q){
+  var byId={}; P.forEach(function(q){byId[q.id]=q});
+  var LENS=[
+    {id:'ai',label:'ai',note:'Agents, models and evals I designed, built and measured.',p:['ame','insolvenzprognose','ai-procurement-outbound','callout']},
+    {id:'product',label:'product',note:'Launches, platforms and requirements, with real stakeholders and deadlines.',p:['accenture-lotus-notes','ame','connected-car','ai-procurement-outbound','callout']},
+    {id:'gtm',label:'go-to-market',note:'Markets, experiments and business cases: decisions made with data.',p:['ai-procurement-outbound','gravitygarden','simulation','ame']},
+    {id:'systems',label:'systems',note:'Hardware, networks and platforms: the technical depth below the product.',p:['aerial-base-station','gravitygarden','connected-car','lte-load-balancing','simulation']},
+    {id:'all',label:'all',note:'Every project, from work, university and my own products.',p:['ame','accenture-lotus-notes','insolvenzprognose','aerial-base-station','ai-procurement-outbound','gravitygarden','connected-car','simulation','lte-load-balancing','callout']}
+  ];
+  var CTX={'ame':'work','accenture-lotus-notes':'work','connected-car':'work','insolvenzprognose':'study','aerial-base-station':'study','simulation':'study','lte-load-balancing':'study','gravitygarden':'own','ai-procurement-outbound':'own','callout':'own'};
+  var CTXL={work:'Work',study:'Academic',own:'Own project'};
+  var lens=LENS[0], cur=null;
+
+  /* Preview animations, one small SVG per project (viewBox 320x180) */
+  var O='#ff6a3d',BL='#8ab4ff',GR='#9be29b';
+  function A(d,dl){return 'animation-duration:'+d+'s;animation-delay:'+dl+'s'}
+  function dot(x,y,dx,dy,d,dl,c,r){return '<circle class="mv" cx="'+x+'" cy="'+y+'" r="'+(r||3)+'" fill="'+(c||O)+'" style="--dx:'+dx+'px;--dy:'+dy+'px;'+A(d,dl)+'"/>'}
+  function txt(x,y,t,cls,anc){return '<text x="'+x+'" y="'+y+'"'+(anc?' text-anchor="'+anc+'"':'')+(cls?' class="'+cls+'"':'')+'>'+t+'</text>'}
+  function box(x,y,w,h,t,cls){return '<rect class="bx" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6"/>'+(t?txt(x+w/2,y+h/2+3,t,cls,'middle'):'')}
+  function ln(a,b,c,d){return '<line class="ln" x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'"/>'}
+  function svg(s,label){return '<svg class="pv" viewBox="0 0 320 180" role="img" aria-label="'+label+'">'+s+'</svg>'}
+  function hex(cx,cy,r){var p=[];for(var k=0;k<6;k++){var a=Math.PI/180*(60*k+30);p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1))}return p.join(' ')}
+  var PV={
+    'ame':function(){var s='';
+      ['transcripts','emails','notes'].forEach(function(t,i){var y=28+i*45;s+=box(12,y,66,26,t)+ln(78,y+13,132,90)+dot(78,y+13,54,77-y,1.8,-i*.6)});
+      s+=ln(188,90,236,48)+ln(188,90,236,126);
+      s+='<circle class="rg" cx="160" cy="90" r="28" fill="none" stroke="'+O+'" style="'+A(2.6,0)+'"/><circle cx="160" cy="90" r="28" fill="rgba(255,106,61,.12)" stroke="'+O+'"/>';
+      s+=txt(160,87,'account','t-ink','middle')+txt(160,99,'brain','t-ink','middle');
+      [[244,30],[296,34],[290,62],[246,64]].forEach(function(n,i){s+=ln(268,48,n[0],n[1])+'<circle class="pl" cx="'+n[0]+'" cy="'+n[1]+'" r="3.5" fill="'+BL+'" style="'+A(2.4,-i*.6)+'"/>'});
+      s+='<circle cx="268" cy="48" r="5" fill="'+O+'"/>'+txt(268,84,'power map','','middle');
+      s+='<rect class="bx" x="236" y="108" width="72" height="36" rx="6"/>'+txt(272,123,'next best','t-ink','middle')+txt(272,135,'action','t-ink','middle');
+      s+=dot(188,90,48,-42,1.6,-.3)+dot(188,90,48,36,1.6,-1.1);
+      return svg(s,'Transcripts, emails and notes flow into an account brain that keeps a power map and next best actions current')},
+    'insolvenzprognose':function(){var s='',L=[4,5,5,2],X=[40,108,176,244],Y=function(n,i){return 82+(i-(n-1)/2)*26};
+      for(var l=0;l<3;l++)for(var a=0;a<L[l];a++)for(var b=0;b<L[l+1];b++)s+='<line x1="'+X[l]+'" y1="'+Y(L[l],a)+'" x2="'+X[l+1]+'" y2="'+Y(L[l+1],b)+'" stroke="rgba(255,255,255,.07)"/>';
+      [[0,0,1],[0,2,3],[0,3,0],[1,1,2],[1,4,4],[1,2,0],[2,0,1],[2,3,1],[2,2,0],[0,1,4]].forEach(function(e,i){var l=e[0],x1=X[l],y1=Y(L[l],e[1]),y2=Y(L[l+1],e[2]);s+=dot(x1,y1,X[l+1]-x1,y2-y1,1.2,-i*.37,O,2.5)});
+      for(l=0;l<4;l++)for(a=0;a<L[l];a++)s+='<circle cx="'+X[l]+'" cy="'+Y(L[l],a)+'" r="6" fill="#1d1a19" stroke="'+(l===3?O:'rgba(255,255,255,.35)')+'"/>';
+      s+='<circle class="pl" cx="244" cy="95" r="6" fill="'+O+'"/>'+txt(256,72,'solvent','','start')+txt(256,98,'bankrupt','t-o','start');
+      s+=txt(40,26,'11 ratios in','','start')+txt(40,168,'9 architectures · 87.3% test accuracy','t-ink','start');
+      return svg(s,'A neural network passes signals from financial ratios to a solvent or bankrupt prediction')},
+    'accenture-lotus-notes':function(){var s='';
+      for(var c=0;c<20;c++)for(var r=0;r<8;r++){var x=24+c*14,y=42+r*13;s+='<circle cx="'+x+'" cy="'+y+'" r="2.6" fill="rgba(255,255,255,.16)"/><circle class="on" cx="'+x+'" cy="'+y+'" r="2.6" fill="'+O+'" style="'+A(7,(c*.2+(r%3)*.06).toFixed(2))+'"/>'}
+      s+=txt(24,26,'Lotus Notes','','start')+txt(160,26,'→','','middle')+txt(296,26,'Banking Workspace','t-o','end');
+      s+='<rect x="24" y="152" width="272" height="3" rx="1.5" fill="rgba(255,255,255,.1)"/><rect class="gx" x="24" y="152" width="272" height="3" rx="1.5" fill="'+O+'" style="--a:0;--b:1;animation:pv-gx 7s linear infinite"/>';
+      s+=txt(24,172,'800 institutes · interim product manager','t-ink','start');
+      return svg(s,'800 institutes switch from Lotus Notes to Banking Workspace, one wave at a time')},
+    'connected-car':function(){var s='';
+      ['carmaker A','carmaker B','carmaker C'].forEach(function(t,i){var y=28+i*49;s+=box(10,y,68,26,t)+ln(78,y+13,128,90)+dot(78,y+13,50,77-y,1.4,-i*.47)});
+      ['tax system 1','tax system 2','tax system 3'].forEach(function(t,i){var y=28+i*49;s+=box(240,y,72,26,t)+ln(192,90,240,y+13)+dot(192,90,48,y-77,1.4,-.7-i*.47,BL)});
+      s+='<rect x="128" y="68" width="64" height="44" rx="8" fill="rgba(255,106,61,.12)" stroke="'+O+'"/>'+txt(160,94,'tax API','t-ink','middle')+txt(160,132,'multi-tenant','t-o','middle');
+      return svg(s,'Requests from several carmakers run through one tax API that routes them to three tax systems')},
+    'lte-load-balancing':function(){var s='';
+      s+='<polygon class="pl" points="'+hex(100,78,50)+'" fill="rgba(255,106,61,.16)" stroke="'+O+'" style="'+A(3,0)+'"/>';
+      s+='<polygon points="'+hex(206,78,50)+'" fill="rgba(138,180,255,.08)" stroke="'+BL+'"/>';
+      s+=txt(100,42,'cell A','t-o','middle')+txt(206,42,'cell B','t-b','middle');
+      [[80,70],[95,95],[112,62],[70,92],[118,88],[88,58],[104,78]].forEach(function(u,i){s+='<circle cx="'+u[0]+'" cy="'+u[1]+'" r="2.5" fill="#f3eee8"/>'});
+      s+=dot(122,74,70,6,3,0,'#f3eee8',2.5)+dot(118,96,76,-4,3,-1,'#f3eee8',2.5)+dot(126,60,66,12,3,-2,'#f3eee8',2.5);
+      s+='<line x1="153" y1="30" x2="153" y2="128" stroke="'+O+'" stroke-dasharray="3 4" class="pl"/>'+txt(153,142,'handover offset (CIO)','','middle');
+      s+=txt(40,160,'load','','start')+'<rect class="gx" x="70" y="154" width="90" height="6" rx="3" fill="'+O+'" style="--a:1;--b:.62"/><rect class="gx" x="180" y="154" width="90" height="6" rx="3" fill="'+BL+'" style="--a:.3;--b:.58"/>';
+      return svg(s,'Users move from an overloaded LTE cell to its neighbour as the handover offset changes')},
+    'ai-procurement-outbound':function(){var s='';
+      [['ICP',176],['outbound',136],['replies',96],['calls',56]].forEach(function(f,i){var w=f[1],y=24+i*26;s+='<rect x="'+(116-w/2)+'" y="'+y+'" width="'+w+'" height="20" rx="5" fill="rgba(255,106,61,'+(.08+i*.06)+')" stroke="rgba(255,106,61,.45)"/>'+txt(116,y+13,f[0],'t-ink','middle')});
+      [[86,30],[104,55],[124,82],[140,30],[112,106],[96,55]].forEach(function(d,i){s+=dot(d[0],18,0,d[1],2.6,-i*.43,BL,2.5)});
+      s+=ln(150,114,232,80);
+      s+='<polygon class="pl" points="252,52 276,76 252,100 228,76" fill="rgba(255,255,255,.04)" stroke="'+O+'" style="'+A(2.4,0)+'"/>'+txt(252,79,'day 10','t-ink','middle')+txt(252,40,'decision rule','','middle')+txt(252,116,'go / no-go','t-o','middle');
+      s+=txt(24,160,'AI lead qualifier: 93% within one point of hand scores','t-ink','start');
+      return svg(s,'Leads pass an ideal customer profile, outbound, replies and calls; a decision rule set in advance decides on day 10')},
+    'simulation':function(){var s='';
+      [[48,'M1','t-o',O],[96,'M2','t-b',BL]].forEach(function(m,k){var y=m[0];s+=txt(14,y+3,m[1],m[2],'start')+'<line x1="34" y1="'+y+'" x2="296" y2="'+y+'" stroke="rgba(255,255,255,.14)" stroke-width="6" stroke-linecap="round"/>'+box(144,y-14,34,28,'');
+        for(var i=0;i<4;i++)s+='<rect class="mv" x="34" y="'+(y-4)+'" width="8" height="8" rx="1.5" fill="'+m[3]+'" style="--dx:254px;--dy:0px;'+A(5.2,-(i*1.3+k*.2))+'"/>'});
+      s+=txt(304,51,'14.01','t-ink','end')+txt(304,99,'14.07','t-ink','end');
+      function bell(m,c){var p='';for(var x=90;x<=240;x+=5){var y=164-46*Math.exp(-Math.pow((x-m)/24,2));p+=(x===90?'M':'L')+x+','+y.toFixed(1)}return '<path d="'+p+'" fill="none" stroke="'+c+'" stroke-width="1.5"/>'}
+      s+=bell(160,O)+bell(166,BL)+'<line x1="80" y1="164" x2="250" y2="164" stroke="rgba(255,255,255,.2)"/>'+txt(248,140,'p = 0.55','t-ink','start')+txt(248,152,'keep M1','t-o','start');
+      return svg(s,'Two wafer lines with the old and the new machine produce almost the same output; the difference is noise')},
+    'gravitygarden':function(){var s='';
+      s+='<polygon points="40,32 270,32 250,120 60,120" fill="rgba(255,106,61,.05)"/>';
+      for(var i=0;i<24;i++){var x=40+i*9.6;s+='<rect x="'+x+'" y="24" width="7.5" height="6" rx="1" fill="rgba(255,255,255,.12)"/><rect class="pl" x="'+x+'" y="24" width="7.5" height="6" rx="1" fill="'+(i%4===3?'#f3eee8':O)+'" style="'+A(2.4,(i*.1).toFixed(1))+'"/>'}
+      s+=txt(40,46,'24 addressable light segments','','start');
+      [70,130,190].forEach(function(x,i){s+='<g class="bob" style="'+A(3,-i)+'"><path d="M'+x+',132 C'+(x-2)+',116 '+(x+2)+',104 '+x+',90" stroke="'+GR+'" fill="none" stroke-width="1.5"/><ellipse cx="'+(x-8)+'" cy="104" rx="9" ry="4" fill="'+GR+'" opacity=".7" transform="rotate(-25 '+(x-8)+' 104)"/><ellipse cx="'+(x+8)+'" cy="96" rx="9" ry="4" fill="'+GR+'" opacity=".7" transform="rotate(25 '+(x+8)+' 96)"/></g>'+box(x-14,132,28,16,'')+dot(x+14,140,246-x,-6,2.2,-i*.7,BL,2.5)});
+      s+=box(250,120,62,30,'twin','t-b');
+      return svg(s,'An LED strip with 24 segments lights three plants; sensor data flows into a digital twin')},
+    'callout':function(){var s='';
+      s+=txt(14,22,'habit week','','start');
+      for(var i=0;i<7;i++){var x=14+i*13;s+=i===4?'<rect class="pl" x="'+x+'" y="30" width="10" height="10" rx="2" fill="none" stroke="'+O+'"/>':'<rect x="'+x+'" y="30" width="10" height="10" rx="2" fill="'+(i<4?'rgba(155,226,155,.55)':'rgba(255,255,255,.1)')+'"/>'}
+      s+=ln(72,45,112,86)+'<rect class="bx" x="112" y="58" width="104" height="80" rx="8"/>'+txt(164,52,'rules layer','t-ink','middle');
+      ['consent','quiet hours','weekly limit'].forEach(function(t,k){var y=78+k*22;s+='<circle cx="128" cy="'+(y-3)+'" r="5" fill="none" stroke="rgba(255,255,255,.3)"/><circle class="on" cx="128" cy="'+(y-3)+'" r="5" fill="'+O+'" style="'+A(6,(.8+k*.6).toFixed(1))+'"/>'+txt(140,y,t,'','start')});
+      s+=ln(216,98,250,98)+'<g class="on" style="'+A(6,2.6)+'"><circle class="rg" cx="268" cy="98" r="22" fill="none" stroke="'+O+'" style="'+A(1.6,0)+'"/><circle class="rg" cx="268" cy="98" r="22" fill="none" stroke="'+O+'" style="'+A(1.6,-.8)+'"/></g>';
+      s+='<rect x="255" y="76" width="26" height="44" rx="6" fill="#1d1a19" stroke="#f3eee8"/><circle cx="268" cy="113" r="2" fill="#f3eee8"/>'+txt(268,140,'AI voice call','t-o','middle');
+      return svg(s,'A missed habit passes a rules layer with consent, quiet hours and a weekly limit, then an AI voice call starts')},
+    'aerial-base-station':function(){var s='';
+      [40,120,200].forEach(function(x,i){s+='<rect x="'+x+'" y="150" width="76" height="10" rx="3" fill="rgba(255,255,255,'+(.05+i*.02)+')"/>'});
+      [[150,140],[166,136],[226,140],[240,136],[84,140]].forEach(function(p,i){s+='<rect class="pl" x="'+(p[0]-3)+'" y="'+(p[1]-6)+'" width="6" height="10" rx="1.5" fill="none" stroke="#f3eee8" style="'+A(2.4,-i*.5)+'"/>'});
+      s+='<g class="hop"><g class="bob"><polygon points="160,62 122,148 198,148" fill="rgba(255,106,61,.12)"/><line x1="138" y1="52" x2="182" y2="52" stroke="#cfc8c0"/><ellipse cx="138" cy="49" rx="10" ry="2" fill="#cfc8c0"/><ellipse cx="182" cy="49" rx="10" ry="2" fill="#cfc8c0"/><rect x="150" y="50" width="20" height="12" rx="3" fill="#1a0c07" stroke="'+O+'"/><circle class="pl" cx="160" cy="56" r="2" fill="'+GR+'"/></g></g>';
+      s+=txt(14,24,'measure RSSI per cell, settle on the best','','start');
+      return svg(s,'A drone hops between cells, measures the signal of the users and settles above them')}
+  };
+  function pv(id){return PV[id]?PV[id]():''}
+
+  function badge(id){var t=CTX[id]||'own';return '<span class="ctx '+t+'"><i></i>'+CTXL[t]+'</span>'}
+  function stage(q){
     var tags=(q.loot||[]).map(function(l){return '<span>'+esc(l)+'</span>'}).join('');
-    return '<p class="kind">'+esc(q.kind)+'</p><h2>'+esc(q.title)+'</h2>'+
-      (q.question?'<p class="q">'+esc(q.question)+'</p>':'')+
+    return '<div class="stage"><p class="kind">'+badge(q.id)+esc(q.kind)+'</p><h2>'+esc(q.title)+'</h2>'+
+      (q.id==='aerial-base-station'?'':'<div class="pvstage">'+pv(q.id)+'</div>')+
       (q.teaser?'<p class="res"><b>'+esc(q.teaserLabel||'Outcome')+'</b>'+esc(q.teaser)+'</p>':'')+
       (tags?'<p class="tags">'+tags+'</p>':'')+
-      (q.article===false?'':'<p><a class="open" href="#'+esc(q.id)+'">Read the case study</a></p>');
+      (q.article===false?'':'<p><a class="open" href="#'+esc(q.id)+'">Read the case study</a></p>')+'</div>';
   }
-  function list(){
-    return '<p class="kind">'+rest.length+' more projects</p><ul class="rows">'+rest.map(function(q){
-      return '<li><button type="button" data-c="'+esc(q.cmd)+'"><code>'+esc(q.cmd)+'</code><span>'+esc(q.title)+'</span></button></li>'}).join('')+'</ul>';
+  function playlist(){
+    return '<div class="plist"><p class="kind">'+lens.p.length+' projects in this view · pick one to put it on stage</p><ul class="cards">'+lens.p.map(function(id){var q=byId[id];if(!q)return '';
+      return '<li><button type="button" class="card" data-c="'+esc(q.cmd)+'" aria-current="'+(q===cur)+'"><span class="thumb">'+pv(q.id)+'</span>'+
+        '<span><code>'+esc(q.cmd)+'</code> '+badge(q.id)+'</span><span class="ct">'+esc(q.title)+'</span></button></li>'}).join('')+'</ul></div>';
+  }
+  function draw(){ out.innerHTML='<p class="lens-note"><b>~/'+esc(lens.label)+'</b>'+esc(lens.note)+'</p>'+stage(cur)+playlist(); out.classList.remove('swap'); void out.offsetWidth; out.classList.add('swap'); }
+  tabs.innerHTML=LENS.map(function(l){return '<button type="button" data-l="'+l.id+'"'+(l.id==='all'?' class="lens-all"':'')+'>'+esc(l.label)+'<span>'+l.p.length+'</span></button>'}).join('');
+  function mark(){ [].forEach.call(tabs.children,function(b){b.setAttribute('aria-pressed',b.dataset.l===lens.id)}); }
+  function setLens(id,quiet){
+    lens=LENS.filter(function(l){return l.id===id})[0]||LENS[0]; cur=byId[lens.p[0]]; mark(); draw();
+    if(!quiet) history.replaceState(null,'','#for-'+lens.id);
   }
   function run(raw,quiet){
     var c=String(raw).trim().toLowerCase().replace(/^(cat|open|cd|show)\s+/,'');
-    var q=P.filter(function(x){return x.cmd===c||x.id===c})[0];
-    if(q){ mark(q.featured?q.cmd:'ls'); paint(project(q)); }
-    else if(c==='ls'||c==='more'||c==='more work'||c==='projects'){ mark('ls'); paint(list()); }
+    var q=P.filter(function(x){return x.cmd===c||x.id===c})[0]; if(!q) return;
+    if(lens.p.indexOf(q.id)<0){ lens=LENS[LENS.length-1]; mark(); }
+    cur=q; draw();
     if(!quiet&&matchMedia('(max-width:40rem)').matches) $('#console').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
   }
-  $('#console').addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('button[data-c]'); if(b) run(b.dataset.c); });
-  run(feat[0]?feat[0].cmd:'ls',true);
+  $('#console').addEventListener('click',function(e){
+    var t=e.target.closest&&e.target.closest('button[data-l],button[data-c]'); if(!t) return;
+    if(t.dataset.l) setLens(t.dataset.l); else run(t.dataset.c);
+  });
+  function fromHash(){ var m=/^#for-([a-z]+)$/.exec(location.hash); if(m){setLens(m[1],true);return true} return false }
+  window.addEventListener('hashchange',fromHash);
+  if(!fromHash()) setLens('ai',true);
+
 
   /* Liquid light: a glow under the glass follows the pointer */
   if(!reduce&&matchMedia('(pointer:fine)').matches){
@@ -5612,7 +5769,7 @@ function add(){
   if(out.querySelector('.ab-homefig')||!out.querySelector('a.open[href="#aerial-base-station"]')) return;
   var f=tpl.content.cloneNode(true);
   if(reduce)[].forEach.call(f.querySelectorAll('animateMotion'),function(a){a.parentNode.remove()});
-  var h=out.querySelector('h2'); out.insertBefore(f,h?h.nextSibling:out.firstChild);
+  var h=out.querySelector('h2'); if(h) h.parentNode.insertBefore(f,h.nextSibling); else out.insertBefore(f,out.firstChild);
 }
 new MutationObserver(add).observe(out,{childList:true}); add();
 if(!reduce){var base=[-62,-48,-71];setInterval(function(){[1,2,3].forEach(function(i){var e=document.getElementById('hm-hr'+i);if(e)e.textContent=base[i-1]+Math.round(Math.random()*4-2)})},1400)}
